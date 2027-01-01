@@ -7,7 +7,14 @@
     "language": "C",
     "tag": "创意工具",
     "title": "用代码做电影工作室",
-    "why": "本周新建项目中热度最高，代码优先的影视创作工具，值得观察创作软件的新形态。"
+    "why": "本周新建项目中热度最高，代码优先的影视创作工具，值得观察创作软件的新形态。",
+    "official": "",
+    "official_label": "无独立官网 · 官方发布清单",
+    "official_url": "https://anoma.ly/release/bloodshot/cli/stable.json",
+    "value": "把 3D 建模、路径追踪、物理、2D 动效、合成、剪辑与声音放进同一套代码，用写代码代替多软件切换来做影片；逐帧确定性渲染。",
+    "uses": "产品发布短片、品牌动态视觉、程序化 3D 场景、数据驱动动画、批量生成参数化视频素材。",
+    "danny": "让 Agent 先写小型产品概念片或网站 Hero 动效，再参数化调整材质、灯光、镜头与节奏；研究设计工具 Agent 化。",
+    "caution": "早期 0.1.0，1.0 前可能大幅变化；CLI 主要面向 macOS arm64 与 Linux x86_64，Blood 语言也很新。"
   },
   {
     "repo": "context-dot-dev/blood-browser",
@@ -17,7 +24,14 @@
     "language": "JavaScript",
     "tag": "AI Agent",
     "title": "为 Agent 而生的无头浏览器",
-    "why": "HTML、Markdown、截图、Playwright 与 MCP 合一，正中 Agent 浏览网页的基础设施。"
+    "why": "HTML、Markdown、截图、Playwright 与 MCP 合一，正中 Agent 浏览网页的基础设施。",
+    "official": "https://bloodbrowser.context.dev",
+    "official_label": "官方网站",
+    "official_url": "https://bloodbrowser.context.dev",
+    "value": "从零编写的无头浏览器，单文件约 26 MB、不内嵌 Chromium，却能执行 JS 并输出 HTML、Markdown、截图、PDF 与结构化 JSON，兼容 Playwright、Puppeteer、Selenium 与 MCP。",
+    "uses": "网页抓取、竞品监测、批量截图、前端回归检查、Agent 浏览网页、网页转 Markdown。",
+    "danny": "接入 Claude Code / Codex 的 MCP，低成本读取网页、截取竞品界面、批量收集设计参考。",
+    "caution": "与 Chrome 的布局细节仍有差异；不抓音视频、无 stealth；TLS 未审计，不要处理秘密信息。"
   },
   {
     "repo": "DeadInternetStudios/wet-pixels",
@@ -27,7 +41,14 @@
     "language": "Python",
     "tag": "AI 设计",
     "title": "带动态光影的像素艺术技能",
-    "why": "AI Agent 技能加 Python 工具包，把像素画、法线贴图与实时光影连成工作流。"
+    "why": "AI Agent 技能加 Python 工具包，把像素画、法线贴图与实时光影连成工作流。",
+    "official": "",
+    "official_label": "无独立官网 · 官方 Release",
+    "official_url": "https://github.com/DeadInternetStudios/wet-pixels/releases/tag/v0.2.0-alpha.1",
+    "value": "让像素画保留图层、枢轴、手脚位置与动画时序，成为可编辑的智能对象；导出 Sprite Sheet，并在 Godot 中接受实时 3D 光照与天气。",
+    "uses": "像素角色与场景、动画修正、Aseprite 导入、Sprite Sheet 导出、Godot 动态光影。",
+    "danny": "作为 Agent Skill 进入设计生产的样本，生成像素素材、图标动画、网站彩蛋与品牌视觉。",
+    "caution": "0.2.0-alpha.1；需 Python 3.10+ 与 Pillow，光照天气依赖 Godot 4.8；美术素材商用需核对 NOTICE。"
   },
   {
     "repo": "andrew-babo/gflow4ai",
@@ -37,7 +58,14 @@
     "language": "TypeScript",
     "tag": "AI 影像",
     "title": "让 Agent 生成图片与视频",
-    "why": "通过 MCP / REST 让 Claude、ChatGPT、Cursor 调用 Google Flow 做影像创作。"
+    "why": "通过 MCP / REST 让 Claude、ChatGPT、Cursor 调用 Google Flow 做影像创作。",
+    "official": "https://gflow4ai.andrewbabo.com",
+    "official_label": "官方网站",
+    "official_url": "https://gflow4ai.andrewbabo.com",
+    "value": "把自己的 Google Flow 账号变成本地创作工作室：提示词界面、任务队列、素材库、多账号，并通过 MCP / REST 让 Agent 批量生成图片和视频。",
+    "uses": "批量产品图、短视频分镜、角色一致性素材、首尾帧视频、视频延长与超分。",
+    "danny": "在 Windows 上连接 Agent，批量生成网站视觉、产品概念图与短视频素材，实验视觉生产流水线。",
+    "caution": "仅 Windows 10/11 x64、public beta；非 Google 官方，自动化可能导致账号受限；安装包未签名。"
   },
   {
     "repo": "brocketdesign/cat-cursor",
@@ -47,7 +75,14 @@
     "language": "Swift",
     "tag": "Mac 体验",
     "title": "把 Mac 指针变成动画小猫",
-    "why": "小而美、传播性强的桌面体验设计，也能自定义狐狸和兔子样式。"
+    "why": "小而美、传播性强的桌面体验设计，也能自定义狐狸和兔子样式。",
+    "official": "",
+    "official_label": "无独立官网 · 官方下载",
+    "official_url": "https://github.com/brocketdesign/cat-cursor/releases",
+    "value": "把 Mac / Windows 指针变成追着光标跑的动画猫、狐狸或兔子，可自定义角色、颜色、配件，甚至用自家宠物照片。价值在情绪与传播。",
+    "uses": "个性化桌面、录屏演示记忆点、内容展示、研究小而美产品的动效与传播设计。",
+    "danny": "装在 Mac 上做演示记忆点，并研究它的跟随反应、角色系统与强传播产品设计。",
+    "caution": "macOS 14+ / Windows 10–11；未签名需手动放行；仓库未声明许可证，复用代码前需确认。"
   },
   {
     "repo": "anomalyco/bleed",
@@ -57,7 +92,14 @@
     "language": "WebGPU",
     "tag": "设计工具",
     "title": "人与 Agent 共用的浏览器画布",
-    "why": "布局、修图、实时 Shader 与代码在同一画布，免费且无需账号，最值得你亲自试。"
+    "why": "布局、修图、实时 Shader 与代码在同一画布，免费且无需账号，最值得你亲自试。",
+    "official": "https://bleed.build",
+    "official_label": "官方网站 / 在线编辑器",
+    "official_url": "https://bleed.build/app",
+    "value": "免费、无需账号、本地优先的浏览器设计工具：布局、修图、实时 Shader 与代码导出共用同一画布，人和 Agent 可通过 MCP 编辑同一文件且可撤销。",
+    "uses": "界面设计、修图、原型、.fig/.psd 导入、导出 React / Tailwind / SwiftUI / Design Tokens。",
+    "danny": "最值得亲自试：做 Figma 之外第二画布，把 Agent 接入 MCP 直接改设计稿并自检。",
+    "caution": "桌面版 alpha；托管 MCP 会在服务器内存处理请求，敏感文件用本地模式；导入保真度需实测。"
   },
   {
     "repo": "AliSharjeell/BUADive",
@@ -67,7 +109,14 @@
     "language": "Rust",
     "tag": "Computer Use",
     "title": "边说边改的极速电脑 Agent",
-    "why": "Rust 构建的 Computer Use Agent，执行中可以语音补充或改变主意。"
+    "why": "Rust 构建的 Computer Use Agent，执行中可以语音补充或改变主意。",
+    "official": "",
+    "official_label": "无独立官网 · 官方下载",
+    "official_url": "https://github.com/AliSharjeell/BUADive/releases",
+    "value": "Rust 构建的跨平台 Computer Use Agent：语音边说边执行，执行中可改口、插队或取消，本地语音识别含中文，危险操作前默认确认。",
+    "uses": "语音操控浏览器、文件与桌面应用；把重复桌面操作自动化。",
+    "danny": "评估它与 Muse 工作流的互补，并借鉴语音控制流、中途纠偏与可见性设计。",
+    "caution": "需辅助功能、屏幕录制、麦克风等高权限；截图与转写会发给所选模型；安装包未签名。"
   },
   {
     "repo": "farrashaykar/not-just-x",
@@ -77,7 +126,14 @@
     "language": "JavaScript",
     "tag": "Agent Skill",
     "title": "去掉 AI 味的写作技能",
-    "why": "检测机器写作习惯、保留事实与语气，并已支持中文测试版。"
+    "why": "检测机器写作习惯、保留事实与语气，并已支持中文测试版。",
+    "official": "https://farrashaykar.github.io/not-just-x/",
+    "official_label": "官方体验页",
+    "official_url": "https://farrashaykar.github.io/not-just-x/",
+    "value": "检测机器写作习惯并逐句说明、打分，改写时保留事实、数字与个人语气；提供 Agent Skill、Claude Code 插件、CLI、MCP 与 GitHub Action。",
+    "uses": "网站文案、产品页、UI 微文案、文档与代码注释的发布前润色和事实守恒检查。",
+    "danny": "接入自己的 Agent 工作流作为内容质量层，并用规则库反哺提示词与文案规范。",
+    "caution": "中文仍是 beta；评分是规则命中而非客观质量，改写后仍需人工核对。"
   },
   {
     "repo": "every-app/openhawk",
@@ -87,7 +143,14 @@
     "language": "TypeScript",
     "tag": "开源替代",
     "title": "更便宜易自托管的 PostHog 替代",
-    "why": "产品分析、错误追踪与会话回放一体，适合独立产品的数据基础设施。"
+    "why": "产品分析、错误追踪与会话回放一体，适合独立产品的数据基础设施。",
+    "official": "http://everyapp.com/openhawk",
+    "official_label": "官方产品页",
+    "official_url": "http://everyapp.com/openhawk",
+    "value": "自托管 PostHog 替代：页面浏览、点击、事件、会话回放、错误追踪、仪表盘、SQL 与 MCP，数据留在自己的 Cloudflare，兼容 PostHog SDK。",
+    "uses": "独立产品分析、用户流失定位、会话回放、错误追踪，让 Agent 直接查数据。",
+    "danny": "给网站和未来产品加分析与回放，用数据决定改版，并让 bobo 通过 MCP 查询。",
+    "caution": "非常新；无 feature flags、漏斗、留存、热力图等；需 Cloudflare 付费计划与域名；回放需隐私告知。"
   },
   {
     "repo": "lusor-ai/phone-cli",
@@ -97,7 +160,14 @@
     "language": "Rust",
     "tag": "移动 Agent",
     "title": "用命令行控制真 iPhone 与 Android",
-    "why": "通过 CLI 或 MCP 控制真实手机，是移动端 Agent 自动化的新入口。"
+    "why": "通过 CLI 或 MCP 控制真实手机，是移动端 Agent 自动化的新入口。",
+    "official": "https://lusor.ai",
+    "official_label": "官方网站 / 文档",
+    "official_url": "https://docs.lusor.ai/core/phone-cli",
+    "value": "用 CLI / MCP 控制真实 iPhone、Android 与模拟器：读无障碍树、点击、输入、滑动、截图、录制回放；本地模式无需账号，iOS 27+ 免 Xcode。",
+    "uses": "移动端自动化测试、App 数据采集、Agent 操作真机、关键路径回归。",
+    "danny": "让 bobo 在真机验证移动页面、自动截图做设计走查，前端改版后一键验收。",
+    "caution": "旧 iOS 需 Mac + Xcode；真机账号有误操作与隐私风险，用测试账号；云手机付费。"
   },
   {
     "repo": "fuzionix/muse-os",
@@ -106,7 +176,14 @@
     "created": "2026-12-27",
     "language": "Muse Space",
     "title": "桌面式 Muse 工作空间",
-    "why": "把文件、终端、编辑器、预览和系统状态放进一个桌面式 Muse Space。"
+    "why": "把文件、终端、编辑器、预览和系统状态放进一个桌面式 Muse Space。",
+    "official": "",
+    "official_label": "无独立官网 · 构建指南",
+    "official_url": "https://github.com/fuzionix/muse-os/blob/main/BUILD.md",
+    "value": "桌面式 Muse Space：文件管理、拖拽上传、白名单终端、Monaco 编辑器、文档预览与系统状态，全部仅主人可见。",
+    "uses": "管理 Muse 文件与资源、预览文档、统一查看项目与存储。",
+    "danny": "可让 bobo 按 BUILD.md 分阶段建专属桌面，统一看沟通记忆、项目文件与网站源码。",
+    "caution": "社区项目、非 Meta 官方；不是真操作系统，无 SSH 与任意程序执行；需按文档构建验收。"
   },
   {
     "repo": "sunmodza/picgrep",
@@ -116,6 +193,13 @@
     "language": "Rust",
     "tag": "视觉检索",
     "title": "像 grep 一样搜索本地图片",
-    "why": "按物体、布局、OCR 与 CLIP 语义搜索图片，终端和 Agent 都能用。"
+    "why": "按物体、布局、OCR 与 CLIP 语义搜索图片，终端和 Agent 都能用。",
+    "official": "https://sunmodza.github.io/picgrep/",
+    "official_label": "官方网站",
+    "official_url": "https://sunmodza.github.io/picgrep/",
+    "value": "本地图片版 ripgrep：按物体数量、空间关系、OCR 正则、CLIP 语义与相似图搜索；100% 本地只读，提供 Agent Skill 与 MCP，先过滤再给视觉模型。",
+    "uses": "筛截图、设计稿、照片与发票；UI 截图 QA、数据集清洗、查重复图。",
+    "danny": "批量筛设计截图和素材库，让 bobo 先本地过滤再看图，降低视觉模型成本。",
+    "caution": "检测会出错、计数需复核；首次下载模型；一键安装脚本执行前应先审查。"
   }
 ]
