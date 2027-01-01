@@ -1,0 +1,121 @@
+[
+  {
+    "repo": "anomalyco/bloodshot",
+    "url": "https://github.com/anomalyco/bloodshot",
+    "stars": 8902,
+    "created": "2026-12-25",
+    "language": "C",
+    "tag": "创意工具",
+    "title": "用代码做电影工作室",
+    "why": "本周新建项目中热度最高，代码优先的影视创作工具，值得观察创作软件的新形态。"
+  },
+  {
+    "repo": "context-dot-dev/blood-browser",
+    "url": "https://github.com/context-dot-dev/blood-browser",
+    "stars": 6214,
+    "created": "2026-12-25",
+    "language": "JavaScript",
+    "tag": "AI Agent",
+    "title": "为 Agent 而生的无头浏览器",
+    "why": "HTML、Markdown、截图、Playwright 与 MCP 合一，正中 Agent 浏览网页的基础设施。"
+  },
+  {
+    "repo": "DeadInternetStudios/wet-pixels",
+    "url": "https://github.com/DeadInternetStudios/wet-pixels",
+    "stars": 5028,
+    "created": "2026-12-30",
+    "language": "Python",
+    "tag": "AI 设计",
+    "title": "带动态光影的像素艺术技能",
+    "why": "AI Agent 技能加 Python 工具包，把像素画、法线贴图与实时光影连成工作流。"
+  },
+  {
+    "repo": "andrew-babo/gflow4ai",
+    "url": "https://github.com/andrew-babo/gflow4ai",
+    "stars": 2170,
+    "created": "2026-12-29",
+    "language": "TypeScript",
+    "tag": "AI 影像",
+    "title": "让 Agent 生成图片与视频",
+    "why": "通过 MCP / REST 让 Claude、ChatGPT、Cursor 调用 Google Flow 做影像创作。"
+  },
+  {
+    "repo": "brocketdesign/cat-cursor",
+    "url": "https://github.com/brocketdesign/cat-cursor",
+    "stars": 1886,
+    "created": "2026-12-25",
+    "language": "Swift",
+    "tag": "Mac 体验",
+    "title": "把 Mac 指针变成动画小猫",
+    "why": "小而美、传播性强的桌面体验设计，也能自定义狐狸和兔子样式。"
+  },
+  {
+    "repo": "anomalyco/bleed",
+    "url": "https://github.com/anomalyco/bleed",
+    "stars": 1851,
+    "created": "2026-12-29",
+    "language": "WebGPU",
+    "tag": "设计工具",
+    "title": "人与 Agent 共用的浏览器画布",
+    "why": "布局、修图、实时 Shader 与代码在同一画布，免费且无需账号，最值得你亲自试。"
+  },
+  {
+    "repo": "AliSharjeell/BUADive",
+    "url": "https://github.com/AliSharjeell/BUADive",
+    "stars": 1604,
+    "created": "2026-12-25",
+    "language": "Rust",
+    "tag": "Computer Use",
+    "title": "边说边改的极速电脑 Agent",
+    "why": "Rust 构建的 Computer Use Agent，执行中可以语音补充或改变主意。"
+  },
+  {
+    "repo": "farrashaykar/not-just-x",
+    "url": "https://github.com/farrashaykar/not-just-x",
+    "stars": 1202,
+    "created": "2026-12-28",
+    "language": "JavaScript",
+    "tag": "Agent Skill",
+    "title": "去掉 AI 味的写作技能",
+    "why": "检测机器写作习惯、保留事实与语气，并已支持中文测试版。"
+  },
+  {
+    "repo": "every-app/openhawk",
+    "url": "https://github.com/every-app/openhawk",
+    "stars": 704,
+    "created": "2026-12-28",
+    "language": "TypeScript",
+    "tag": "开源替代",
+    "title": "更便宜易自托管的 PostHog 替代",
+    "why": "产品分析、错误追踪与会话回放一体，适合独立产品的数据基础设施。"
+  },
+  {
+    "repo": "lusor-ai/phone-cli",
+    "url": "https://github.com/lusor-ai/phone-cli",
+    "stars": 648,
+    "created": "2026-12-25",
+    "language": "Rust",
+    "tag": "移动 Agent",
+    "title": "用命令行控制真 iPhone 与 Android",
+    "why": "通过 CLI 或 MCP 控制真实手机，是移动端 Agent 自动化的新入口。"
+  },
+  {
+    "repo": "fuzionix/muse-os",
+    "url": "https://github.com/fuzionix/muse-os",
+    "stars": 484,
+    "created": "2026-12-27",
+    "language": "Muse Space",
+    "title": "桌面式 Muse 工作空间",
+    "why": "把文件、终端、编辑器、预览和系统状态放进一个桌面式 Muse Space。"
+  },
+  {
+    "repo": "sunmodza/picgrep",
+    "url": "https://github.com/sunmodza/picgrep",
+    "stars": 387,
+    "created": "2026-12-29",
+    "language": "Rust",
+    "tag": "视觉检索",
+    "title": "像 grep 一样搜索本地图片",
+    "why": "按物体、布局、OCR 与 CLIP 语义搜索图片，终端和 Agent 都能用。"
+  }
+]
