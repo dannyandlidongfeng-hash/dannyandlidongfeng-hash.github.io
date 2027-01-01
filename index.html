@@ -152,12 +152,12 @@ input[type=range]{width:100%;accent-color:var(--lime)}
     <div class="actions">
       <a class="btn primary" href="#cockpit">进入今日驾驶舱 ↓</a>
       <a class="btn" href="#weekly">本周最新热门</a>
-      <a class="btn" href="#library">检索 31 个长期项目</a>
+      <a class="btn" href="#library">检索 32 个长期项目</a>
       <button class="btn" id="copyTrial">复制我的试用清单</button>
     </div>
     <div class="hero-grid">
       <div class="stats">
-        <div class="stat"><b>43</b><span>已整理项目（本周 12 + 长期 31）</span></div>
+        <div class="stat"><b>44</b><span>已整理项目（本周 12 + 长期 32）</span></div>
         <div class="stat"><b>5</b><span>每日雷达赛道</span></div>
         <div class="stat"><b>08:14</b><span>每日简报 · Denver 时间</span></div>
         <div class="stat"><b id="favCount">0</b><span>你已收藏待试（本机保存）</span></div>
@@ -254,7 +254,12 @@ input[type=range]{width:100%;accent-color:var(--lime)}
 
   <section id="library" class="reveal">
     <div class="sec-head"><div><div class="kicker">05 · Open Source Library</div><h2>开源项目<br><em>检索库</em></h2></div>
-    <p>长期收录的 31 个项目，按 AI、前端、设计分类。搜索、筛选、排序、收藏都在这一屏完成；收藏会保存在本机，并可一键复制成试用清单发给 bobo。</p></div>
+    <p>长期收录的 32 个项目，按 AI、前端、设计分类。搜索、筛选、排序、收藏都在这一屏完成；收藏会保存在本机，并可一键复制成试用清单发给 bobo。</p></div>
+    <article class="flow" style="margin-bottom:18px"><span class="tag">精选简介 · Claude 防风控隔离方案</span><h3>GoldCage 金丝笼：给 Claude 一个隔离工作间</h3><p>如果你在用 Claude / Claude Code，又担心多账号串号、真实 IP 与系统环境暴露、Agent 直接接触真机文件，可以了解一下这个源码公开的方案：它用 Docker 隔离出一个独立的 Linux 桌面环境，配合图形化控制面板，让每个 Claude 环境拥有独立的网络出口、独立身份，并支持一机多开。简单说，就是把 Claude 关进一个干净、可控的“金丝笼”里工作，而不是直接住在你的主力电脑上。</p><div class="steps">
+      <div class="step"><b>01</b><span><strong>它解决什么</strong> — 多账号隔离、网络出口与真机环境分离、Agent 运行边界更清晰。</span></div>
+      <div class="step"><b>02</b><span><strong>适合谁</strong> — 重度使用 Claude Code 的开发者、研究 Agent 沙箱与企业智能化隔离方案的人。</span></div>
+      <div class="step"><b>03</b><span><strong>先说清风险</strong> — 它不是“防封保证”；许可证为 PolyForm Noncommercial（非商用），涉及代理与账号隔离时仍有平台风控与条款风险，试用请用备用账号并先审代码与网络出口。</span></div>
+      <div class="step"><b>04</b><span><strong>去看看</strong> — <a href="https://github.com/jidouqie/goldcage" target="_blank" rel="noopener">github.com/jidouqie/goldcage</a>（约 1,260 Star，2027-01-01 核对）</span></div></div></article>
     <div class="toolbar">
       <input type="search" id="search" placeholder="搜索项目、用途、语言…（按 / 快速聚焦）">
       <div class="chips" id="catChips"></div>
@@ -369,6 +374,19 @@ input[type=range]{width:100%;accent-color:var(--lime)}
 
 <script>
 const projects=[
+  {
+    "category": "AI",
+    "repo": "jidouqie/goldcage",
+    "url": "https://github.com/jidouqie/goldcage",
+    "purpose": "GoldCage 金丝笼：给 Claude 的隔离桌面与防风控工作间",
+    "why": "容器隔离+独立网络出口+多环境并行，研究 Agent 沙箱与账号隔离；非商用许可、风控风险需谨慎试用",
+    "stars": 1260,
+    "language": "PowerShell",
+    "pushed": "2026-12-31",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "status": "待试用",
+    "description": "GoldCage 金丝笼：免费、源码公开的 Claude 隔离桌面（Docker + XFCE + Selkies）。全部流量走代理、每台身份随机、一机多开。"
+  },
   {
     "category": "AI",
     "repo": "NousResearch/hermes-agent",

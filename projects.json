@@ -401,5 +401,18 @@
     "license": "MIT",
     "status": "待试用",
     "description": ":battery: The comprehensive toolkit for developing plugins and widgets for Figma"
+  },
+  {
+    "category": "AI",
+    "repo": "jidouqie/goldcage",
+    "url": "https://github.com/jidouqie/goldcage",
+    "purpose": "GoldCage 金丝笼：给 Claude 的隔离桌面与防风控工作间",
+    "why": "容器隔离+独立网络出口+多环境并行，研究 Agent 沙箱与账号隔离；非商用许可、风控风险需谨慎试用",
+    "stars": 1260,
+    "language": "PowerShell",
+    "pushed": "2026-12-31",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "status": "待试用",
+    "description": "GoldCage 金丝笼：免费、源码公开的 Claude 隔离桌面（Docker + XFCE + Selkies）。全部流量走代理、每台身份随机、一机多开。"
   }
 ]
