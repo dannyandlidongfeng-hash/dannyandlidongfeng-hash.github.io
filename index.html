@@ -108,6 +108,28 @@ footer{padding:90px 0 46px;color:var(--muted)}footer .big{font-family:Fraunces,s
 @media(max-width:1080px){.lanes{grid-template-columns:repeat(3,1fr)}.grid,.method{grid-template-columns:repeat(2,1fr)}.launch{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:860px){.navlinks{display:none}.hero-grid,.cockpit,.weekly-top,.sec-head{grid-template-columns:1fr}.cards,.flows{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.wrap{width:calc(100% - 30px)}.hero{padding-top:128px}.lanes,.grid,.method,.launch{grid-template-columns:1fr}.toolbar{top:78px}.rank{grid-template-columns:42px 1fr}.rank .star{grid-column:2}.feature{min-height:420px;padding:26px}section{padding-top:70px}.try{grid-template-columns:auto 1fr}.try .time{grid-column:2}}
+
+.taste-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.taste-card{border:1px solid var(--line);border-radius:28px;padding:30px;background:var(--card)}
+.taste-card h3{font-family:Fraunces,"Noto Serif SC",serif;font-size:30px;margin:12px 0 8px;letter-spacing:-.02em}
+.taste-card>p{color:var(--muted);line-height:1.75}
+.qs{display:grid;gap:10px;margin:20px 0}.qs label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:13px 15px;cursor:pointer;line-height:1.55}.qs input{width:19px;height:19px;accent-color:var(--lime);margin-top:2px;flex:none}
+.taste-card textarea{width:100%;min-height:96px;resize:vertical;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:15px;color:var(--ink);outline:none;line-height:1.7}.taste-card textarea:focus{border-color:var(--lime)}
+.streak{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px}.streak b{font-family:Fraunces,serif;font-size:34px;display:block}.streak span{color:var(--muted);font-size:13px;font-weight:700}
+.sliders{display:grid;gap:16px;margin:22px 0}.slider{display:grid;grid-template-columns:86px 1fr 34px;gap:14px;align-items:center}.slider label{font-weight:900}.slider output{font-family:"JetBrains Mono",monospace;color:var(--lime);font-weight:700;text-align:right}
+input[type=range]{width:100%;accent-color:var(--lime)}
+.score{font-family:Fraunces,serif;font-size:64px;line-height:1}.score small{font-size:20px;color:var(--muted)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.ab button{text-align:left;border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--bg2);color:var(--ink);cursor:pointer;min-height:190px}.ab button:hover{border-color:var(--lime)}.ab button.picked{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.mock-a{font-size:15px;line-height:1.5}.mock-a .bad-title{font-size:24px;font-weight:900;color:var(--coral)}.mock-a .pill{display:inline-block;background:var(--violet);color:#fff;border-radius:999px;padding:4px 10px;margin:3px;font-size:12px}
+.mock-b .good-kicker{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--lime)}.mock-b .good-title{font-family:Fraunces,serif;font-size:34px;line-height:1.08;margin:14px 0}.mock-b p{color:var(--muted);line-height:1.65}
+.week{display:grid;gap:10px;margin-top:20px}.week label{display:grid;grid-template-columns:auto 52px 1fr;gap:13px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:13px 15px;cursor:pointer}.week input{width:19px;height:19px;accent-color:var(--lime)}.week b{font-family:"JetBrains Mono",monospace;color:var(--coral)}.week span{color:var(--muted);line-height:1.55}.week span strong{color:var(--ink)}
+.lanes4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1080px){.lanes4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.lanes4{grid-template-columns:1fr}}
+.sources{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+@media(max-width:860px){.taste-grid{grid-template-columns:1fr}.sources{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.ab,.sources{grid-template-columns:1fr}.slider{grid-template-columns:70px 1fr 30px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -116,7 +138,7 @@ footer{padding:90px 0 46px;color:var(--muted)}footer .big{font-family:Fraunces,s
 <nav>
   <a class="logo" href="#top">DANNY<sup>®</sup></a>
   <div class="navlinks">
-    <a href="#cockpit">驾驶舱</a><a href="#weekly">本周热门</a><a href="#workflows">工作流</a><a href="#library">检索库</a><a href="#method">方法</a><a href="#daily">每日雷达</a>
+    <a href="#cockpit">驾驶舱</a><a href="#weekly">本周热门</a><a href="#workflows">工作流</a><a href="#library">检索库</a><a href="#taste">审美训练</a><a href="#method">方法</a><a href="#daily">每日雷达</a>
   </div>
   <button class="navbtn" id="openPalette">搜索 <kbd>⌘K</kbd></button>
   <button class="navbtn" id="themeBtn" aria-label="切换深浅色">◐</button>
@@ -243,8 +265,67 @@ footer{padding:90px 0 46px;color:var(--muted)}footer .big{font-family:Fraunces,s
     <div class="empty" id="empty">没有找到匹配的项目，换个关键词试试。</div>
   </section>
 
+
+  <section id="taste" class="reveal">
+    <div class="sec-head"><div><div class="kicker">06 · Taste Training</div><h2>审美不是天赋，<br>是<em>每天拆一个</em></h2></div>
+    <p>AI 生成界面越来越便宜，真正稀缺的是品味这个筛选器。训练目标只有三个：能分辨好坏、能说清为什么、能指挥 AI 做出更好的选择。方法就四个字——看、拆、比、改。</p></div>
+    <div class="lanes lanes4">
+      <article class="lane" style="--accent:var(--lime);min-height:210px"><span class="no">STEP 01 · 看</span><h3>看少一点，看对的</h3><p>不要只刷 UI 案例。跨界输入：杂志排版、建筑、电影、工业设计、摄影。底层都是比例、节奏、留白与克制。</p></article>
+      <article class="lane" style="--accent:var(--coral);min-height:210px"><span class="no">STEP 02 · 拆</span><h3>每天拆一个，10 分钟</h3><p>用右侧五问拆解。能回答，说明你不是在“感觉好看”，而是在理解好看。</p></article>
+      <article class="lane" style="--accent:var(--violet);min-height:210px"><span class="no">STEP 03 · 比</span><h3>对比训练判断力</h3><p>两个版本放一起，强迫自己选一个并说理由。写不出一句“为什么喜欢”，就不要收藏。</p></article>
+      <article class="lane" style="--accent:var(--amber);min-height:210px"><span class="no">STEP 04 · 改</span><h3>本站就是实验室</h3><p>每周只改一个变量：字体层级、留白节奏、色彩、卡片密度或动效，保留改前改后对比。</p></article>
+    </div>
+    <div class="taste-grid" style="margin-top:16px">
+      <article class="taste-card">
+        <span class="tag">今日一拆 · 10 分钟</span>
+        <h3 id="tasteCaseTitle">—</h3>
+        <p id="tasteCaseDesc">—</p>
+        <div class="qs" id="tasteQs"></div>
+        <textarea id="tasteNote" placeholder="写下你的拆解：它为什么好？我能借鉴什么？（自动保存在本机）"></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="chipbtn" id="tasteDone">完成今日一拆 ✓</button>
+          <button class="chipbtn" id="tasteNext">换一个案例</button>
+        </div>
+        <div class="streak"><div><b id="tasteStreak">0</b><span>累计完成天数</span></div><div><b id="tasteToday">未完成</b><span>今日状态</span></div></div>
+      </article>
+      <article class="taste-card">
+        <span class="tag">六维评分器 · 判断任何设计</span>
+        <h3>先打分，再下结论</h3>
+        <p>拖动滑杆给一个页面打分。分数低的那一维，就是最该改的地方。</p>
+        <div class="sliders" id="sliders"></div>
+        <div style="display:flex;gap:22px;align-items:end;flex-wrap:wrap">
+          <div class="score"><span id="tasteScore">7.0</span><small> / 10</small></div>
+          <p id="tasteVerdict" style="color:var(--muted);line-height:1.7;flex:1;min-width:220px;margin:0"></p>
+        </div>
+        <button class="chipbtn" id="copyReview" style="margin-top:18px">复制这份审美评审</button>
+      </article>
+    </div>
+    <div class="taste-grid" style="margin-top:16px">
+      <article class="taste-card">
+        <span class="tag">对比训练 · 选一个</span>
+        <h3>哪一版更好？为什么？</h3>
+        <div class="ab">
+          <button id="abA"><div class="mock-a"><div class="bad-title">效率操作系统！！！</div><p>热门开源 短视频 企业智能化 个人生产力 革命性产品 AI 前端 设计 全部都在这里，快来看看我们的强大功能吧！</p><span class="pill">立即开始</span><span class="pill">了解更多</span><span class="pill">免费试用</span><span class="pill">联系我们</span></div></button>
+          <button id="abB"><div class="mock-b"><div class="good-kicker">EFFICIENCY OS</div><div class="good-title">把好工具，<br>变成自己的系统。</div><p>每天扫描开源新物种，只留下值得试的。</p></div></button>
+        </div>
+        <p id="abResult">先凭直觉选，再看解释。判断力就是这样练出来的。</p>
+      </article>
+      <article class="taste-card">
+        <span class="tag">7 天训练计划</span>
+        <h3>一周，建立审美肌肉</h3>
+        <div class="week" id="weekPlan"></div>
+      </article>
+    </div>
+    <div class="sources">
+      <a href="https://www.awwwards.com" target="_blank" rel="noreferrer" style="text-decoration:none"><article class="lane" style="--accent:var(--lime);min-height:150px"><span class="no">INPUT 01</span><h3>Awwwards</h3><p>全球获奖网站，看天花板长什么样。</p></article></a>
+      <a href="https://siteinspire.com" target="_blank" rel="noreferrer" style="text-decoration:none"><article class="lane" style="--accent:var(--cyan);min-height:150px"><span class="no">INPUT 02</span><h3>SiteInspire</h3><p>克制、干净的网页设计精选。</p></article></a>
+      <a href="https://godly.website" target="_blank" rel="noreferrer" style="text-decoration:none"><article class="lane" style="--accent:var(--violet);min-height:150px"><span class="no">INPUT 03</span><h3>Godly</h3><p>动效与交互的前沿案例。</p></article></a>
+      <a href="#library" style="text-decoration:none"><article class="lane" style="--accent:var(--amber);min-height:150px"><span class="no">INPUT 04</span><h3>本站检索库</h3><p>taste-skill 与 awesome-design-md：把审美写成规范给 Agent。</p></article></a>
+    </div>
+  </section>
+
   <section id="method" class="reveal">
-    <div class="sec-head"><div><div class="kicker">06 · Playbook</div><h2>如何榨干<br><em>GitHub</em></h2></div>
+    <div class="sec-head"><div><div class="kicker">07 · Playbook</div><h2>如何榨干<br><em>GitHub</em></h2></div>
     <p>GitHub 不只是代码仓库，更是搜索雷达、产品研究库和自动化工作台。八招，把它用成你的第二大脑。</p></div>
     <div class="method">
       <article><div class="n">01</div><h3>固定搜索雷达</h3><p>保存多组 topic + stars + pushed 条件，每天只看增量，不刷信息流。</p></article>
@@ -260,7 +341,7 @@ footer{padding:90px 0 46px;color:var(--muted)}footer .big{font-family:Fraunces,s
 
   <section id="daily" class="reveal">
     <div class="daily">
-      <div class="kicker" style="color:var(--amber)">07 · Daily Radar · 每天 08:14</div>
+      <div class="kicker" style="color:var(--amber)">08 · Daily Radar · 每天 08:14</div>
       <h2>你醒来之前，<br>雷达已经扫完。</h2>
       <p>bobo 每天早上为 Danny 整理 GitHub 资讯：热门开源、短视频工具、企业智能化、个人生产效率与革命性开源产品。每个重点项目都核对官方入口，写清核心价值、具体用途、Danny 可以怎么用与注意事项，最后只推荐当天最值得试的 1–3 个。</p>
       <div class="chips" style="margin-top:24px"><span>热门开源</span><span>短视频</span><span>企业智能化</span><span>个人生产力</span><span>革命性产品</span><span>AI · 前端 · 设计</span></div>
@@ -978,7 +1059,7 @@ $('#search').addEventListener('input',render);$('#sort').addEventListener('chang
 
 /* command palette */
 const paletteItems=[
-...[['今日驾驶舱','#cockpit','版块'],['本周热门','#weekly','版块'],['工作流流水线','#workflows','版块'],['开源检索库','#library','版块'],['如何榨干 GitHub','#method','版块'],['每日雷达','#daily','版块'],['一键入口','#launch','版块']].map(([t,u,k])=>({title:t,sub:u,url:u,kind:k})),
+...[['今日驾驶舱','#cockpit','版块'],['本周热门','#weekly','版块'],['工作流流水线','#workflows','版块'],['开源检索库','#library','版块'],['审美训练','#taste','版块'],['如何榨干 GitHub','#method','版块'],['每日雷达','#daily','版块'],['一键入口','#launch','版块']].map(([t,u,k])=>({title:t,sub:u,url:u,kind:k})),
 ...weekly.map(p=>({title:p.title+' · '+p.repo,sub:p.value,url:p.official_url||p.url,kind:'本周热门'})),
 ...projects.map(p=>({title:p.repo,sub:p.purpose+' · '+p.why,url:p.url,kind:p.category}))];
 let psel=0;
@@ -999,6 +1080,53 @@ else if(!typing&&e.key==='/'){e.preventDefault();$('#library').scrollIntoView({b
 else if(!typing&&e.key.toLowerCase()==='t')toggleTheme();
 else if($('#palette').classList.contains('open')&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();psel+=e.key==='ArrowDown'?1:-1;psel=Math.max(0,psel);renderPalette($('#pinput').value)}
 else if($('#palette').classList.contains('open')&&e.key==='Enter'){const b=$$('#presults .pres')[psel];if(b)go(b.dataset.url)}});
+
+
+/* taste training */
+const tasteCases=[
+{title:'拆一个 Apple 产品页',desc:'打开任意 Apple 产品页，只看第一屏。注意它如何用一句话、一个产品图和大量留白建立焦点。'},
+{title:'拆一张杂志封面',desc:'找一张你喜欢的杂志封面。看标题层级：谁最大、谁最小、眼睛的移动路径是什么。'},
+{title:'拆一个电影画面',desc:'截取一个你喜欢的电影画面。只分析色彩：主色是什么、点缀色在哪、情绪如何被颜色决定。'},
+{title:'拆一栋建筑',desc:'看一栋你喜欢的建筑照片。找它的比例与节奏：重复的元素、留白的墙面、材料是否克制。'},
+{title:'拆一件工业设计',desc:'选一件日常用品（耳机、椅子、灯）。问：哪些装饰被删掉了？删掉之后为什么更好？'},
+{title:'拆一张摄影作品',desc:'看一张摄影作品的构图：主体在哪、负空间占多少、如果裁掉三分之一会怎样。'},
+{title:'拆本站的 Hero',desc:'就拆这个网站的第一屏。用六维评分器给它打分，找出最低分的那一维，那就是下周要改的变量。'}];
+const tasteQuestions=['第一眼的焦点是什么？','信息层级靠什么建立：大小、粗细、颜色，还是留白？','哪些地方故意留空了？','如果删掉一个元素，画面会不会更好？','它传达的情绪是什么，符合它的目的吗？'];
+let tasteIdx=(Math.floor(Date.now()/86400000))%tasteCases.length;
+const tasteKey='danny-taste-'+new Date().toDateString();
+function renderTaste(){const c=tasteCases[tasteIdx];$('#tasteCaseTitle').textContent=c.title;$('#tasteCaseDesc').textContent=c.desc;
+const saved=JSON.parse(localStorage.getItem(tasteKey)||'{"qs":[],"note":""}');
+$('#tasteQs').innerHTML=tasteQuestions.map((q,i)=>`<label><input type="checkbox" data-tq="${i}" ${saved.qs.includes(i)?'checked':''}><span>${q}</span></label>`).join('');
+$('#tasteNote').value=saved.note||'';
+const days=JSON.parse(localStorage.getItem('danny-taste-days')||'[]');
+$('#tasteStreak').textContent=days.length;
+$('#tasteToday').textContent=days.includes(new Date().toDateString())?'已完成 ✓':'未完成'}
+function saveTaste(){const qs=$$('#tasteQs input:checked').map(x=>+x.dataset.tq);localStorage.setItem(tasteKey,JSON.stringify({qs,note:$('#tasteNote').value}))}
+document.addEventListener('change',e=>{if(e.target.closest('[data-tq]'))saveTaste()});
+$('#tasteNote').addEventListener('input',saveTaste);
+$('#tasteNext').onclick=()=>{tasteIdx=(tasteIdx+1)%tasteCases.length;renderTaste()};
+$('#tasteDone').onclick=()=>{saveTaste();const days=new Set(JSON.parse(localStorage.getItem('danny-taste-days')||'[]'));days.add(new Date().toDateString());localStorage.setItem('danny-taste-days',JSON.stringify([...days]));renderTaste();toast('今日一拆完成。审美就是这样长出来的。')};
+renderTaste();
+const dims=[['焦点',7,'第一眼知不知道看哪'],['层级',7,'重要程度是否一眼分明'],['留白',6,'呼吸感与节奏'],['一致',7,'风格是否统一'],['克制',6,'装饰是否多余'],['情绪',7,'感觉是否准确']];
+$('#sliders').innerHTML=dims.map((d,i)=>`<div class="slider"><label>${d[0]}</label><input type="range" min="1" max="10" value="${d[1]}" data-dim="${i}" title="${d[2]}"><output id="dimOut${i}">${d[1]}</output></div>`).join('');
+function renderScore(){const vals=dims.map((d,i)=>+document.querySelector(`[data-dim="${i}"]`).value);vals.forEach((v,i)=>$('#dimOut'+i).textContent=v);
+const avg=vals.reduce((a,b)=>a+b,0)/vals.length;$('#tasteScore').textContent=avg.toFixed(1);
+const low=dims[vals.indexOf(Math.min(...vals))];
+$('#tasteVerdict').textContent=(avg>=8.5?'接近天花板：':avg>=7?'已经不错：':avg>=5.5?'有骨架，缺打磨：':'先别加东西，先删：')+`最弱的是「${low[0]}」（${low[2]}）。只改这一维，再重新打分。`;
+return{vals,avg,low}}
+document.addEventListener('input',e=>{if(e.target.closest('[data-dim]'))renderScore()});
+renderScore();
+$('#copyReview').onclick=async()=>{const{vals,avg,low}=renderScore();const txt='审美评审 '+avg.toFixed(1)+'/10\n'+dims.map((d,i)=>`- ${d[0]}：${vals[i]}/10`).join('\n')+`\n最该改：${low[0]}（${low[2]}）`;
+try{await navigator.clipboard.writeText(txt);toast('审美评审已复制')}catch{toast('复制失败，请检查浏览器权限')}};
+function pickAB(which){$('#abA').classList.toggle('picked',which==='A');$('#abB').classList.toggle('picked',which==='B');localStorage.setItem('danny-ab',which);
+$('#abResult').textContent=which==='B'?'选对了。B 只说一件事：焦点单一、层级靠字号与留白、情绪准确。A 把所有信息同时喊出来，结果什么都没被听见。好审美本质上是降低认知负担。':'再想想：A 的问题不是信息不够，而是焦点太多、装饰过量、层级混乱。B 只留一句话和大量留白，反而更想读下去。删，比加更难，也更高级。'}
+$('#abA').onclick=()=>pickAB('A');$('#abB').onclick=()=>pickAB('B');
+const savedAB=localStorage.getItem('danny-ab');if(savedAB)pickAB(savedAB);
+const week=[['看','跨界输入','杂志、建筑、电影各看 10 分钟，只收藏能说出理由的。'],['拆','五问拆解','拆一个产品页，写下五问的答案。'],['比','对比训练','同一页面做两个版本，选一个并写理由。'],['删','删减练习','拿一个你做的界面，删掉 30% 元素，看是否更好。'],['色','色彩克制','只用一主一辅两色重做一个卡片。'],['字','字体层级','只靠字号和粗细建立层级，不用颜色不用框。'],['改','改本站一处','只改一个变量，截图留档，写一句结论。']];
+let weekDone=new Set(JSON.parse(localStorage.getItem('danny-taste-week')||'[]'));
+function renderWeek(){$('#weekPlan').innerHTML=week.map((w,i)=>`<label><input type="checkbox" data-week="${i}" ${weekDone.has(i)?'checked':''}><b>DAY ${i+1}</b><span><strong>${w[0]} · ${w[1]}</strong> — ${w[2]}</span></label>`).join('')}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-week]');if(!c)return;const i=+c.dataset.week;c.checked?weekDone.add(i):weekDone.delete(i);localStorage.setItem('danny-taste-week',JSON.stringify([...weekDone]));if(weekDone.size===7)toast('7 天训练完成。你的眼睛已经不一样了。')});
+renderWeek();
 
 /* reveal + progress */
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});$$('.reveal').forEach(el=>io.observe(el))}else{$$('.reveal').forEach(el=>el.classList.add('in'))}
