@@ -1,69 +1,1008 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Danny — AI、产品设计与开源项目检索库</title>
-<meta name="description" content="Danny 的个人主页、本周最新开源热门项目，以及按 AI、前端、设计分类整理的开源项目检索库。">
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DANNY® — 效率操作系统 · AI × 设计 × 前端</title>
+<meta name="description" content="Danny 的综合性效率操作系统：每日 GitHub 雷达、本周热门开源、短视频与企业智能化、个人生产力工作流，以及可检索的开源项目库。">
+<meta property="og:title" content="DANNY® — 把好工具，变成自己的系统">
+<meta property="og:description" content="AI × 产品设计 × 前端。每日雷达、本周热门、开源检索库与效率工作流，一站完成。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4efe6;--paper:#fffaf0;--ink:#141a17;--muted:#68736c;--line:rgba(20,26,23,.14);--coral:#ff5a36;--teal:#007f6d;--gold:#f0b84a;--violet:#7c6cff;--card:rgba(255,253,248,.82);--shadow:0 24px 70px rgba(45,35,20,.13)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;background:var(--bg);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 88% -5%,rgba(240,184,74,.48),transparent 34rem),radial-gradient(circle at -10% 22%,rgba(0,127,109,.18),transparent 32rem),radial-gradient(circle at 55% 110%,rgba(255,90,54,.16),transparent 36rem);z-index:-2}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.34;background-image:linear-gradient(rgba(20,26,23,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(20,26,23,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 72%);z-index:-1}
-a{color:inherit}.wrap{width:min(1200px,calc(100% - 40px));margin:0 auto}
-nav{position:sticky;top:14px;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:13px 18px;margin-top:14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,250,240,.78);backdrop-filter:blur(18px);box-shadow:0 12px 40px rgba(45,35,20,.08)}
-.logo{font-weight:950;letter-spacing:-.05em;font-size:24px}.logo span{color:var(--coral)}.navlinks{display:flex;gap:22px;font-size:14px;color:var(--muted)}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--ink)}
-.hero{position:relative;padding:92px 0 56px}.hero:after{content:"DANNY";position:absolute;right:-18px;top:34px;font-size:clamp(110px,19vw,270px);font-weight:950;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px rgba(20,26,23,.10);pointer-events:none}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(255,250,240,.72);border-radius:999px;padding:8px 14px;font-size:13px;color:var(--muted)}.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 6px rgba(0,127,109,.12)}
-h1{position:relative;z-index:1;font-size:clamp(58px,9.5vw,128px);line-height:.94;letter-spacing:-.07em;margin:28px 0 24px;max-width:960px}h1 em{font-style:normal;color:var(--coral)}h1 .thin{display:block;font-weight:350}
-.lead{position:relative;z-index:1;font-size:clamp(18px,2.4vw,24px);max-width:780px;color:#3d4942;margin:0}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;position:relative;z-index:1}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:14px 21px;text-decoration:none;font-weight:800;border:1px solid var(--ink);transition:.2s}.btn.primary{background:var(--ink);color:#fff}.btn.secondary{background:rgba(255,250,240,.65)}.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:58px 0 8px}.stat{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}.stat b{display:block;font-size:40px;letter-spacing:-.05em;line-height:1}.stat span{color:var(--muted);font-size:14px}
-.marquee{margin:54px calc(50% - 50vw) 0;border-block:1px solid var(--line);padding:14px 0;overflow:hidden;white-space:nowrap;color:var(--muted);font-weight:800;letter-spacing:.12em;text-transform:uppercase}.marquee div{display:inline-block;animation:move 28s linear infinite}@keyframes move{to{transform:translateX(-50%)}}
-section{padding:74px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px}.kicker{color:var(--coral);font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:13px;margin-bottom:12px}
-h2{font-size:clamp(38px,5.6vw,68px);letter-spacing:-.06em;line-height:1.02;margin:0}.section-head p{max-width:540px;color:var(--muted);margin:0}
-.weekly{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.feature{position:relative;overflow:hidden;border-radius:34px;background:linear-gradient(145deg,#17201c,#073f37 58%,#007f6d);color:#fff8ea;padding:34px;min-height:520px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}
-.feature:after{content:"01";position:absolute;right:8px;bottom:-54px;font-size:230px;font-weight:950;letter-spacing:-.08em;color:rgba(255,255,255,.08)}.feature .tag,.rank .tag{display:inline-flex;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:850;letter-spacing:.08em}
-.feature h3{position:relative;z-index:1;font-size:clamp(38px,5vw,64px);line-height:1.02;letter-spacing:-.05em;margin:70px 0 16px}.feature p{position:relative;z-index:1;max-width:620px;color:rgba(255,248,234,.82);font-size:18px}.feature a{position:relative;z-index:1;font-weight:900;color:#ffd166;text-decoration:none}
-.ranklist{display:grid;gap:12px}.rank{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 20px;text-decoration:none;box-shadow:0 12px 34px rgba(45,35,20,.06);transition:.2s}.rank:hover{transform:translateX(5px);border-color:rgba(255,90,54,.45)}
-.ranknum{font-size:28px;font-weight:950;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.2px var(--coral)}.rank h3{margin:0;font-size:18px;line-height:1.3}.rank p{margin:4px 0 0;color:var(--muted);font-size:14px}.rank .star{font-weight:900;white-space:nowrap}.rank .tag{color:var(--teal);border-color:rgba(0,127,109,.25);background:rgba(0,127,109,.08);margin-bottom:7px}
-.moreweekly{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}.detail{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:0 12px 34px rgba(45,35,20,.06)}.detail h3{margin:10px 0 4px;font-size:24px;letter-spacing:-.03em}.detail .repo{color:var(--muted);font-size:14px}.detail dl{display:grid;gap:12px;margin:18px 0}.detail dt{font-weight:900;color:var(--teal);font-size:13px;letter-spacing:.08em}.detail dd{margin:2px 0 0;color:#3d4942}.links{display:flex;flex-wrap:wrap;gap:9px}.links a{text-decoration:none;font-weight:900;border-radius:999px;padding:10px 15px;border:1px solid var(--ink)}.links a.official{background:var(--coral);border-color:var(--coral);color:#fff}.links a.github{background:var(--ink);color:#fff}.mini{background:rgba(255,253,248,.72);border:1px solid var(--line);border-radius:24px;padding:20px}.mini h3{margin:10px 0 6px;font-size:18px}.mini p{color:var(--muted);font-size:14px}.mini a{color:var(--coral);font-weight:900;text-decoration:none}
-.focus{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.focus article{border-radius:30px;padding:30px;min-height:270px;display:flex;flex-direction:column;justify-content:space-between;color:#fff8ea;box-shadow:var(--shadow)}.focus article:nth-child(1){background:linear-gradient(150deg,#1b211e,#3a2d20)}.focus article:nth-child(2){background:linear-gradient(150deg,#007f6d,#064e46)}.focus article:nth-child(3){background:linear-gradient(150deg,#ff5a36,#c93a22)}
-.focus small{opacity:.75;letter-spacing:.15em}.focus h3{font-size:31px;margin:52px 0 10px;letter-spacing:-.035em;line-height:1.15}.focus p{margin:0;opacity:.88}
-.toolbar{position:sticky;top:92px;z-index:10;background:rgba(255,250,240,.9);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:26px;padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;box-shadow:var(--shadow)}
-.search{flex:1 1 280px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:14px 18px;font-size:16px;outline:none}.search:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(0,127,109,.12)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px 16px;cursor:pointer;font-weight:800}.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}select{border:1px solid var(--line);background:#fff;border-radius:999px;padding:12px 14px;font-weight:800}
-.resultline{color:var(--muted);margin:20px 2px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:25px;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 34px rgba(45,35,20,.06);transition:.22s}.card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--coral),var(--gold),var(--teal));opacity:0;transition:.22s}.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.card:hover:before{opacity:1}
-.cardtop{display:flex;justify-content:space-between;gap:12px;align-items:start}.cat{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--teal);background:rgba(0,127,109,.1);padding:6px 10px;border-radius:999px}.stars{font-weight:900;white-space:nowrap}.card h3{margin:0;font-size:21px;line-height:1.25;letter-spacing:-.025em;word-break:break-word}.purpose{font-size:17px;font-weight:760;margin:0}.why{color:var(--muted);margin:0;flex:1}.meta{display:flex;flex-wrap:wrap;gap:7px}.meta span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 8px;color:var(--muted)}.card a{font-weight:900;text-decoration:none;color:var(--coral)}.empty{display:none;text-align:center;color:var(--muted);padding:60px 0}
-.method{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.method article{border-top:2px solid var(--ink);padding-top:18px}.method b{font-size:18px}.method p{color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:36px 0 52px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
-@media(max-width:960px){.weekly{grid-template-columns:1fr}.moreweekly,.method{grid-template-columns:repeat(2,1fr)}.stats,.focus,.grid{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-head p{margin-top:14px}.toolbar{top:84px}}
-@media(max-width:620px){.wrap{width:calc(100% - 28px)}.navlinks{display:none}.hero{padding-top:58px}.stats,.focus,.grid,.moreweekly,.method{grid-template-columns:1fr}.rank{grid-template-columns:42px 1fr}.rank .star{grid-column:2}.feature{min-height:460px;padding:26px}}
-</style></head><body><div class="wrap">
-<nav><div class="logo">Danny<span>.</span></div><div class="navlinks"><a href="#weekly">本周热门</a><a href="#focus">关注方向</a><a href="#library">开源检索库</a><a href="#method">使用方法</a><a href="https://github.com/dannyandlidongfeng-hash" target="_blank" rel="noreferrer">GitHub</a></div></nav>
-<header class="hero"><div class="eyebrow"><i></i> AI · 产品设计 · 前端开发</div>
-<h1><span class="thin">把好工具，</span>变成<em>自己的系统。</em></h1>
-<p class="lead">我是 Danny。这里记录我对 AI、产品设计与前端开发的探索，也沉淀一套持续更新的开源项目检索库：不只是收藏链接，而是判断什么值得试、为什么值得用。</p>
-<div class="actions"><a class="btn primary" href="#weekly">看本周最新热门</a><a class="btn secondary" href="#library">浏览完整检索库</a></div>
-<div class="stats"><div class="stat"><b>31</b><span>长期收录项目</span></div><div class="stat"><b>12</b><span>本周新项目推荐</span></div><div class="stat"><b>3</b><span>核心分类</span></div><div class="stat"><b>7 天</b><span>热门检索窗口</span></div></div>
-<div class="marquee"><div>AI Agents · Design Systems · Frontend · Figma · MCP · Open Source · AI Agents · Design Systems · Frontend · Figma · MCP · Open Source ·&nbsp;</div></div>
-</header>
-<section id="weekly" class="reveal"><div class="section-head"><div><div class="kicker">Weekly Radar · 2026.12.25—2027.01.01</div><h2>本周最新<br>开源热门</h2></div><p>刚刚重新检索 GitHub，并逐个核对官方网站、演示或文档入口。每个项目都整理了核心价值、具体用途、对 Danny 的用法与注意事项；没有独立官网的会明确标注。Star 数据为 2027-01-01 检索时点。</p></div>
-<div id="weekly-feature"></div><div class="moreweekly" id="weekly-more"></div></section>
-<section id="focus" class="reveal"><div class="section-head"><div><div class="kicker">Focus</div><h2>我关注什么</h2></div><p>三个方向互相连接：AI 提升效率，设计决定体验，前端把想法变成真实产品。</p></div>
-<div class="focus"><article><small>01 / AI</small><div><h3>个人智能体与效率工具</h3><p>关注 Agent、记忆、工具调用，以及 AI 如何真正接管重复工作。</p></div></article><article><small>02 / Frontend</small><div><h3>界面工程与跨端产品</h3><p>关注组件系统、可访问性、跨平台框架和 AI 产品界面。</p></div></article><article><small>03 / Design</small><div><h3>设计系统与 Design to Code</h3><p>关注 Figma、Design Tokens，以及设计规范如何被 AI 理解和执行。</p></div></article></div></section>
-<section id="library" class="reveal"><div class="section-head"><div><div class="kicker">Open Source Library</div><h2>开源项目检索库</h2></div><p>长期收录的 31 个项目，按 AI、前端、设计分类。可以搜索、筛选，并按 Star 或最近更新排序。</p></div>
-<div class="toolbar"><input class="search" id="search" type="search" placeholder="搜索项目、用途或关键词…" aria-label="搜索项目"><div class="tabs" id="tabs"><button class="tab active" data-cat="全部">全部</button><button class="tab" data-cat="AI">AI</button><button class="tab" data-cat="前端">前端</button><button class="tab" data-cat="设计">设计</button></div><select id="sort" aria-label="排序"><option value="stars">Star 最高</option><option value="pushed">最近更新</option><option value="name">名称排序</option></select></div>
-<p class="resultline" id="resultline"></p><div class="grid" id="grid"></div><div class="empty" id="empty">没有找到匹配的项目，换个关键词试试。</div></section>
-<section id="method" class="reveal"><div class="section-head"><div><div class="kicker">Playbook</div><h2>如何榨干 GitHub</h2></div><p>GitHub 不只是代码仓库，更是搜索雷达、产品研究库和自动化工作台。</p></div>
-<div class="method"><article><b>固定搜索雷达</b><p>用 Topic、Star、更新时间和语言条件保存搜索式，定期发现新项目。</p></article><article><b>Code Search 学实现</b><p>直接搜索真实代码里的 API 用法和工程结构，找到可落地的答案。</p></article><article><b>Issue 做产品研究</b><p>从同类项目的 Issue 里读用户痛点、竞品缺陷和未满足需求。</p></article><article><b>试用流水线</b><p>每个项目都经历待试用、小样验证、正在使用或已淘汰，并记录理由。</p></article></div></section>
-<footer><div>© 2027 Danny · Built with GitHub Pages</div><div>由 bobo 协助整理与维护</div></footer></div>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,"Noto Sans SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--bg:#08090c;--bg2:#0e1016;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.075);--ink:#f4f1ea;--muted:#a7a29a;--line:rgba(244,241,234,.13);--lime:#d8ff3e;--coral:#ff5c39;--violet:#9b8cff;--cyan:#5eead4;--amber:#ffc24b;--radius:26px;--shadow:0 30px 80px rgba(0,0,0,.45)}
+html[data-theme=light]{--bg:#f3efe6;--bg2:#ebe4d6;--card:rgba(255,255,255,.62);--card2:rgba(255,255,255,.9);--ink:#16150f;--muted:#6d675d;--line:rgba(22,21,15,.14);--lime:#5c7a00;--shadow:0 30px 70px rgba(80,65,30,.16)}
+::selection{background:var(--lime);color:#111}
+a{color:inherit}button,input,select{font:inherit}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--lime),var(--cyan),var(--coral));width:0;z-index:80}
+.aurora{position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(900px 520px at 85% -5%,rgba(155,140,255,.28),transparent 60%),radial-gradient(800px 500px at -10% 22%,rgba(94,234,212,.16),transparent 60%),radial-gradient(700px 500px at 55% 110%,rgba(255,92,57,.14),transparent 60%),var(--bg)}
+.gridbg{position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;opacity:.28;mask-image:linear-gradient(to bottom,black,transparent 72%)}
+.wrap{width:min(1280px,calc(100% - 44px));margin:0 auto}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1280px,calc(100% - 28px));z-index:60;display:flex;align-items:center;gap:18px;padding:10px 12px 10px 20px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(18px) saturate(1.4)}
+.logo{font-weight:900;letter-spacing:-.04em;font-size:22px;text-decoration:none;white-space:nowrap}.logo sup{color:var(--lime);font-size:11px}
+.navlinks{display:flex;gap:4px;margin-left:auto}.navlinks a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:700;padding:9px 12px;border-radius:999px}.navlinks a:hover{color:var(--ink);background:var(--card2)}
+.navbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;white-space:nowrap}.navbtn:hover{border-color:var(--lime)}
+kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;color:var(--muted)}
+.hero{padding:168px 0 54px;position:relative}
+.eyebrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 color-mix(in srgb,var(--lime) 60%,transparent);animation:pulse 2s infinite}@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}}
+h1{font-family:Fraunces,"Noto Serif SC",serif;font-size:clamp(58px,9.2vw,138px);line-height:.94;letter-spacing:-.045em;margin:26px 0 24px;font-weight:560}
+h1 .thin{display:block;font-weight:320;color:var(--muted)}h1 em{font-style:italic;color:var(--lime)}h1 .stroke{-webkit-text-stroke:1.5px var(--ink);color:transparent}
+.lede{max-width:760px;font-size:clamp(17px,2vw,21px);line-height:1.75;color:var(--muted)}.lede strong{color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 44px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:900;border-radius:999px;padding:15px 22px;border:1px solid var(--line);background:var(--card);transition:.25s}.btn:hover{transform:translateY(-2px);border-color:var(--lime)}
+.btn.primary{background:var(--lime);color:#131503;border-color:var(--lime)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;backdrop-filter:blur(14px)}
+.clock{font-family:Fraunces,serif;font-size:clamp(44px,5vw,68px);letter-spacing:-.04em;line-height:1}.clock small{font-size:16px;color:var(--muted);font-family:"JetBrains Mono",monospace;letter-spacing:.08em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.stat{background:color-mix(in srgb,var(--bg2) 88%,transparent);padding:24px}.stat b{font-family:Fraunces,serif;font-size:42px;font-weight:560;display:block;letter-spacing:-.03em}.stat span{color:var(--muted);font-size:13px;font-weight:700}
+.marquee{margin:54px 0 0;border-block:1px solid var(--line);overflow:hidden;padding:14px 0;white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.marquee div{display:inline-block;animation:scroll 30s linear infinite}@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:96px 0 10px;scroll-margin-top:90px}
+.sec-head{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:end;margin-bottom:34px}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);font-weight:700}
+h2{font-family:Fraunces,"Noto Serif SC",serif;font-size:clamp(42px,5.6vw,76px);line-height:1.02;letter-spacing:-.04em;margin:14px 0 0;font-weight:540}h2 em{font-style:italic;color:var(--coral)}
+.sec-head p{color:var(--muted);line-height:1.8;font-size:16px;margin:0}
+.lanes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.lane{border:1px solid var(--line);border-radius:24px;padding:22px;background:var(--card);min-height:280px;display:flex;flex-direction:column;transition:.3s;position:relative;overflow:hidden}
+.lane:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--accent) 65%,transparent)}
+.lane:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--accent)}
+.lane .no{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:12px}.lane h3{font-size:21px;letter-spacing:-.02em;margin:14px 0 8px}.lane p{color:var(--muted);line-height:1.65;font-size:14px;flex:1}
+.lane a{font-weight:900;text-decoration:none;color:var(--accent);font-size:14px}
+.cockpit{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px}
+.try3{display:grid;gap:12px}
+.try{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:18px}
+.try input{width:22px;height:22px;accent-color:var(--lime)}.try h4{margin:0 0 4px;font-size:17px}.try p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}.try .time{font-family:"JetBrains Mono",monospace;color:var(--lime);font-weight:700;white-space:nowrap}
+.try.done{opacity:.55}.try.done h4{text-decoration:line-through}
+.timer{text-align:center}.timer .t{font-family:"JetBrains Mono",monospace;font-size:64px;font-weight:700;letter-spacing:-.04em;margin:12px 0}
+.timer button,.chipbtn{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer}.timer button:hover,.chipbtn:hover{border-color:var(--lime)}
+.taskrow{display:flex;gap:10px;margin-top:16px}.taskrow input{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:13px 18px;color:var(--ink);outline:none}.taskrow input:focus{border-color:var(--lime)}
+#tasks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}#tasks li{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:var(--card)}#tasks input{accent-color:var(--lime);width:18px;height:18px}#tasks span{flex:1}#tasks li.done span{text-decoration:line-through;color:var(--muted)}#tasks button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:17px}
+.launch{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.launch a{text-decoration:none;border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--card);transition:.25s;display:block}.launch a:hover{transform:translateY(-4px);background:var(--card2);border-color:var(--lime)}
+.launch .ic{font-family:Fraunces,serif;font-size:34px;font-style:italic;color:var(--lime)}.launch h3{margin:12px 0 5px}.launch p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.weekly-top{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.feature{position:relative;overflow:hidden;border-radius:32px;padding:36px;min-height:480px;display:flex;flex-direction:column;justify-content:space-between;color:#fff8ea;background:radial-gradient(600px 340px at 90% 0%,rgba(216,255,62,.35),transparent 60%),linear-gradient(145deg,#1b1430,#073f37 62%,#007f6d);box-shadow:var(--shadow)}
+.feature h3{font-family:Fraunces,"Noto Serif SC",serif;font-size:clamp(38px,4.6vw,62px);line-height:1.05;letter-spacing:-.03em;margin:18px 0}.feature p{line-height:1.75;color:rgba(255,248,234,.85);max-width:620px}
+.tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--muted)}
+.feature .tag{color:#fff8ea;border-color:rgba(255,248,234,.35)}
+.ranklist{display:grid;gap:10px}
+.rank{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:16px 18px;background:var(--card);transition:.25s}.rank:hover{transform:translateX(5px);border-color:var(--lime)}
+.ranknum{font-family:Fraunces,serif;font-style:italic;font-size:30px;color:var(--coral)}.rank h3{margin:5px 0 2px;font-size:17px}.rank p{margin:0;color:var(--muted);font-size:13px}.star{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--amber);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+.detail{border:1px solid var(--line);border-radius:28px;padding:28px;background:var(--card);position:relative;transition:.3s}.detail:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--lime) 55%,transparent)}
+.detail h3{font-size:25px;letter-spacing:-.03em;margin:14px 0 4px}.repo{color:var(--muted);font-size:14px;font-family:"JetBrains Mono",monospace}
+.detail dl{display:grid;gap:13px;margin:20px 0}.detail dt{font-weight:900;color:var(--lime);font-size:12px;letter-spacing:.1em;text-transform:uppercase}.detail dd{margin:3px 0 0;color:var(--muted);line-height:1.7;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:9px}.links a{text-decoration:none;font-weight:900;border-radius:999px;padding:11px 16px;border:1px solid var(--line);font-size:14px}.links a.official{background:var(--coral);border-color:var(--coral);color:#fff}.links a.gh{background:var(--ink);color:var(--bg)}
+.fav{position:absolute;top:20px;right:20px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--muted);cursor:pointer;font-size:18px}.fav.on{color:#131503;background:var(--amber);border-color:var(--amber)}
+.flows{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.flow{border:1px solid var(--line);border-radius:28px;padding:30px;background:linear-gradient(160deg,var(--card2),var(--card))}
+.flow h3{font-family:Fraunces,"Noto Serif SC",serif;font-size:31px;margin:12px 0 8px;letter-spacing:-.02em}.flow>p{color:var(--muted);line-height:1.7}
+.steps{display:grid;gap:0;margin-top:20px}.step{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:13px 0;border-top:1px dashed var(--line)}.step b{font-family:"JetBrains Mono",monospace;color:var(--lime)}.step span{color:var(--muted);line-height:1.6;font-size:15px}.step strong{color:var(--ink)}
+.toolbar{position:sticky;top:86px;z-index:40;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px);margin-bottom:18px}
+.toolbar input[type=search]{flex:1;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:13px 18px;color:var(--ink);outline:none}.toolbar input:focus{border-color:var(--lime)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:10px 15px;font-weight:900;cursor:pointer}.chip.on{background:var(--lime);color:#131503;border-color:var(--lime)}
+select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:11px 14px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--line);border-radius:24px;padding:24px;background:var(--card);display:flex;flex-direction:column;transition:.28s;position:relative}.card:hover{transform:translateY(-5px);background:var(--card2)}
+.cardtop{display:flex;justify-content:space-between;gap:10px;align-items:center;padding-right:48px}.cat{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--lime);font-weight:700;text-transform:uppercase}
+.card h3{font-size:19px;letter-spacing:-.02em;margin:16px 0 8px;word-break:break-word}.purpose{font-weight:800;line-height:1.55;margin:0 0 8px}.why{color:var(--muted);line-height:1.65;font-size:14px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.meta span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--muted);font-family:"JetBrains Mono",monospace}
+.card>a{font-weight:900;text-decoration:none;color:var(--lime)}
+.method{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.method article{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--card)}.method .n{font-family:Fraunces,serif;font-style:italic;font-size:36px;color:var(--violet)}.method h3{margin:12px 0 8px}.method p{color:var(--muted);line-height:1.7;font-size:14px;margin:0}
+.daily{border-radius:34px;padding:clamp(30px,5vw,58px);background:radial-gradient(700px 360px at 100% 0%,rgba(255,92,57,.35),transparent 60%),linear-gradient(140deg,#17130a,#2a1c07 55%,#4a2c05);color:#fff6e3;box-shadow:var(--shadow)}
+html[data-theme=light] .daily{color:#fff6e3}.daily h2{color:#fff6e3}.daily p{color:rgba(255,246,227,.82);line-height:1.85;max-width:780px}
+.daily .chips span{border:1px solid rgba(255,246,227,.35);border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px}
+footer{padding:90px 0 46px;color:var(--muted)}footer .big{font-family:Fraunces,serif;font-size:clamp(52px,9vw,124px);letter-spacing:-.05em;color:var(--ink);line-height:.95}footer .big em{color:var(--lime);font-style:italic}
+.footrow{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;border-top:1px solid var(--line);margin-top:36px;padding-top:22px;font-size:14px}
+.palette{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.62);backdrop-filter:blur(10px);display:none;align-items:flex-start;justify-content:center;padding:12vh 18px 18px}.palette.open{display:flex}
+.pbox{width:min(680px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.pbox input{width:100%;border:0;outline:none;background:transparent;color:var(--ink);font-size:19px;padding:22px 24px;border-bottom:1px solid var(--line)}
+#presults{max-height:52vh;overflow:auto;padding:10px}.pres{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:13px 14px;border-radius:14px;cursor:pointer}.pres:hover,.pres.sel{background:var(--card2)}.pres small{color:var(--muted);display:block;margin-top:2px}.pres .kind{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--lime);white-space:nowrap}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--lime);color:#131503;font-weight:900;border-radius:999px;padding:13px 20px;z-index:110;transition:.35s;box-shadow:var(--shadow)}.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+.empty{display:none;text-align:center;color:var(--muted);padding:60px 0;font-size:17px}
+@media(max-width:1080px){.lanes{grid-template-columns:repeat(3,1fr)}.grid,.method{grid-template-columns:repeat(2,1fr)}.launch{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.navlinks{display:none}.hero-grid,.cockpit,.weekly-top,.sec-head{grid-template-columns:1fr}.cards,.flows{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.wrap{width:calc(100% - 30px)}.hero{padding-top:128px}.lanes,.grid,.method,.launch{grid-template-columns:1fr}.toolbar{top:78px}.rank{grid-template-columns:42px 1fr}.rank .star{grid-column:2}.feature{min-height:420px;padding:26px}section{padding-top:70px}.try{grid-template-columns:auto 1fr}.try .time{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="aurora"></div><div class="gridbg"></div><div class="progress" id="progress"></div>
+<nav>
+  <a class="logo" href="#top">DANNY<sup>®</sup></a>
+  <div class="navlinks">
+    <a href="#cockpit">驾驶舱</a><a href="#weekly">本周热门</a><a href="#workflows">工作流</a><a href="#library">检索库</a><a href="#method">方法</a><a href="#daily">每日雷达</a>
+  </div>
+  <button class="navbtn" id="openPalette">搜索 <kbd>⌘K</kbd></button>
+  <button class="navbtn" id="themeBtn" aria-label="切换深浅色">◐</button>
+</nav>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div class="eyebrow"><span class="pulse"></span><span>Efficiency Operating System</span><span>·</span><span>AI × 产品设计 × 前端</span><span>·</span><span id="todayLine">Denver</span></div>
+    <h1><span class="thin">把好工具，</span>变成<span class="stroke">自己的</span><em>系统。</em></h1>
+    <p class="lede">这里不只是 Danny 的个人主页，而是一台为效率而生的<strong>综合工作台</strong>：每天扫描 GitHub 的热门开源、短视频、企业智能化与个人生产力新物种，筛出真正值得试的，沉淀成可检索、可收藏、可立刻行动的系统。</p>
+    <div class="actions">
+      <a class="btn primary" href="#cockpit">进入今日驾驶舱 ↓</a>
+      <a class="btn" href="#weekly">本周最新热门</a>
+      <a class="btn" href="#library">检索 31 个长期项目</a>
+      <button class="btn" id="copyTrial">复制我的试用清单</button>
+    </div>
+    <div class="hero-grid">
+      <div class="stats">
+        <div class="stat"><b>43</b><span>已整理项目（本周 12 + 长期 31）</span></div>
+        <div class="stat"><b>5</b><span>每日雷达赛道</span></div>
+        <div class="stat"><b>08:14</b><span>每日简报 · Denver 时间</span></div>
+        <div class="stat"><b id="favCount">0</b><span>你已收藏待试（本机保存）</span></div>
+      </div>
+      <div class="panel">
+        <div class="kicker">Denver · 现在</div>
+        <div class="clock"><span id="clock">--:--</span> <small id="clockSec"></small></div>
+        <p style="color:var(--muted);line-height:1.7;margin:12px 0 0" id="focusLine">今日原则：先试一个，再收藏十个。行动 &gt; 囤积。</p>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true"><div>OPEN SOURCE ✦ AI AGENTS ✦ SHORT VIDEO ✦ ENTERPRISE INTELLIGENCE ✦ PERSONAL PRODUCTIVITY ✦ DESIGN SYSTEMS ✦ FRONTEND ✦ REVOLUTIONARY PRODUCTS ✦&nbsp;OPEN SOURCE ✦ AI AGENTS ✦ SHORT VIDEO ✦ ENTERPRISE INTELLIGENCE ✦ PERSONAL PRODUCTIVITY ✦ DESIGN SYSTEMS ✦ FRONTEND ✦ REVOLUTIONARY PRODUCTS ✦&nbsp;</div></div>
+  </header>
+
+  <section id="cockpit" class="reveal">
+    <div class="sec-head"><div><div class="kicker">01 · Command Center</div><h2>今日效率<br><em>驾驶舱</em></h2></div>
+    <p>五条赛道，一眼看清今天该关注什么。每条赛道只给一个明确入口，不制造信息焦虑。下方是今天最值得亲自试的 3 个项目——勾掉它们，今天就没有白过。</p></div>
+    <div class="lanes">
+      <article class="lane" style="--accent:var(--lime)"><span class="no">LANE 01</span><h3>热门开源</h3><p>最近 7 天新建并快速升温的项目，按真实价值而非只看 Star 排序。</p><a href="#weekly">看本周 Top 12 →</a></article>
+      <article class="lane" style="--accent:var(--coral)"><span class="no">LANE 02</span><h3>短视频</h3><p>生成、剪辑、字幕、数字人与分发。本周代表：bloodshot、gflow4ai。</p><a href="#weekly-1">从代码电影开始 →</a></article>
+      <article class="lane" style="--accent:var(--violet)"><span class="no">LANE 03</span><h3>企业智能化</h3><p>企业 Agent、RAG、知识库与流程自动化。先看 Agent 基础设施与数据层。</p><a href="#workflows">看企业工作流 →</a></article>
+      <article class="lane" style="--accent:var(--cyan)"><span class="no">LANE 04</span><h3>个人生产力</h3><p>个人 Agent、记忆、浏览器与桌面自动化。让 bobo 替你跑腿，你只做决定。</p><a href="#library">检索 AI 项目 →</a></article>
+      <article class="lane" style="--accent:var(--amber)"><span class="no">LANE 05</span><h3>革命性产品</h3><p>可能改变工作方式的新物种。本周最值得亲自试：bleed 人机共用画布。</p><a href="#weekly-6">试 bleed →</a></article>
+    </div>
+    <div class="cockpit">
+      <div>
+        <div class="kicker" style="margin-bottom:14px">Today · 先试这 3 个（共 75 分钟）</div>
+        <div class="try3" id="try3"></div>
+        <div class="panel" style="margin-top:16px">
+          <div class="kicker">Capture · 随手记（仅保存在本机浏览器）</div>
+          <div class="taskrow"><input id="taskInput" placeholder="记下一件要做的事，回车添加…"><button class="chipbtn" id="addTask">添加</button></div>
+          <ul id="tasks"></ul>
+        </div>
+      </div>
+      <div class="panel timer">
+        <div class="kicker">Focus Timer · 专注计时</div>
+        <div class="t" id="timerText">25:00</div>
+        <p style="color:var(--muted);margin:0 0 18px">选一个项目，25 分钟只做它。<br>试完再决定要不要收藏。</p>
+        <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">
+          <button data-min="25">25 分钟</button><button data-min="50">50 分钟</button><button id="timerToggle">开始</button><button id="timerReset">重置</button>
+        </div>
+        <p style="color:var(--muted);font-size:13px;margin-top:20px">快捷键：<kbd>⌘K</kbd> 全站搜索 · <kbd>/</kbd> 检索库 · <kbd>T</kbd> 深浅色</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="launch" class="reveal">
+    <div class="sec-head"><div><div class="kicker">02 · Launchpad</div><h2>一键抵达<br><em>工作现场</em></h2></div>
+    <p>最高频的入口放在一处，少一次寻找，就多一分专注。跨 Mac、iPhone 与 Windows 都能用。</p></div>
+    <div class="launch">
+      <a href="https://github.com/dannyandlidongfeng-hash" target="_blank" rel="noreferrer"><div class="ic">Gh</div><h3>GitHub · 我的主页</h3><p>仓库、Star 与开源雷达的源头。</p></a>
+      <a href="https://github.com/trending" target="_blank" rel="noreferrer"><div class="ic">↗</div><h3>GitHub Trending</h3><p>全球开发者今天在看什么。</p></a>
+      <a href="https://www.figma.com" target="_blank" rel="noreferrer"><div class="ic">Fg</div><h3>Figma</h3><p>产品设计与信息架构的主画布。</p></a>
+      <a href="https://claude.ai" target="_blank" rel="noreferrer"><div class="ic">Cl</div><h3>Claude</h3><p>深度思考、写作与编程 Agent。</p></a>
+      <a href="https://gemini.google.com" target="_blank" rel="noreferrer"><div class="ic">Ge</div><h3>Gemini</h3><p>多模态理解与 Google 生态。</p></a>
+      <a href="https://www.perplexity.ai" target="_blank" rel="noreferrer"><div class="ic">Px</div><h3>Perplexity</h3><p>带引用的快速检索与核查。</p></a>
+      <a href="https://bleed.build/app" target="_blank" rel="noreferrer"><div class="ic">Bl</div><h3>bleed 编辑器</h3><p>本周最值得试：人与 Agent 共用画布。</p></a>
+      <a href="#daily"><div class="ic">08</div><h3>每日 08:14 雷达</h3><p>bobo 每天整理好，你只看结论。</p></a>
+    </div>
+  </section>
+
+  <section id="weekly" class="reveal">
+    <div class="sec-head"><div><div class="kicker">03 · Weekly Radar · 2026.12.25—2027.01.01</div><h2>本周最新<br><em>开源热门</em></h2></div>
+    <p>检索最近 7 天新建的 GitHub 项目，并逐个核对官方网站、演示或文档。每个项目都写清核心价值、具体用途、Danny 可以怎么用与注意事项；没有独立官网的明确标注。Star 为 2027-01-01 检索时点。点 ☆ 加入试用清单。</p></div>
+    <div id="weeklyTop"></div>
+    <div class="cards" id="weeklyCards"></div>
+  </section>
+
+  <section id="workflows" class="reveal">
+    <div class="sec-head"><div><div class="kicker">04 · Workflows</div><h2>不是收藏工具，<br>是<em>组装流水线</em></h2></div>
+    <p>单个工具的价值有限，串成流水线才产生复利。四条为 Danny 定制的工作流，每一步都能在本站找到对应项目。</p></div>
+    <div class="flows">
+      <article class="flow"><span class="tag">短视频流水线</span><h3>从想法到成片</h3><p>用 Agent 生成素材，用代码控制画面，用数据决定下一条。</p><div class="steps">
+        <div class="step"><b>01</b><span><strong>选题与脚本</strong> — last30days-skill 看最近真实讨论，not-just-x 去掉 AI 味。</span></div>
+        <div class="step"><b>02</b><span><strong>素材生成</strong> — gflow4ai 批量生成图片与视频分镜。</span></div>
+        <div class="step"><b>03</b><span><strong>程序化成片</strong> — bloodshot 用代码做 3D、动效、剪辑与声音。</span></div>
+        <div class="step"><b>04</b><span><strong>复盘迭代</strong> — openhawk 看播放与转化数据，决定下一条拍什么。</span></div></div></article>
+      <article class="flow"><span class="tag">企业智能化</span><h3>让 Agent 进入业务</h3><p>先基础设施，再场景；先可观测，再自动化。</p><div class="steps">
+        <div class="step"><b>01</b><span><strong>感知层</strong> — blood-browser 让 Agent 稳定读取网页与竞品。</span></div>
+        <div class="step"><b>02</b><span><strong>执行层</strong> — BUADive / phone-cli 操作桌面与真机，关键动作人工确认。</span></div>
+        <div class="step"><b>03</b><span><strong>数据层</strong> — openhawk 自托管分析与会话回放，数据留在自己手里。</span></div>
+        <div class="step"><b>04</b><span><strong>交付层</strong> — ppt-master 把结论变成原生 PowerPoint，直接汇报。</span></div></div></article>
+      <article class="flow"><span class="tag">个人生产力</span><h3>一个会成长的助手</h3><p>记忆 + 工具 + 主动性，bobo 已经在这样工作。</p><div class="steps">
+        <div class="step"><b>01</b><span><strong>捕获</strong> — 本站随手记 + 每日 08:14 雷达，信息先汇聚再筛选。</span></div>
+        <div class="step"><b>02</b><span><strong>检索</strong> — Agent-Reach 与 picgrep，让 Agent 看见全网与本地图片。</span></div>
+        <div class="step"><b>03</b><span><strong>执行</strong> — hermes-agent / nanobot / CowAgent 对照个人 Agent 架构。</span></div>
+        <div class="step"><b>04</b><span><strong>沉淀</strong> — 试过的项目写回检索库，标注状态，不再重复踩坑。</span></div></div></article>
+      <article class="flow"><span class="tag">设计 → 代码</span><h3>审美也要工程化</h3><p>把品味写成规范，让 Agent 按规范生产。</p><div class="steps">
+        <div class="step"><b>01</b><span><strong>定规范</strong> — awesome-design-md + taste-skill 给 Agent 审美与美术指导。</span></div>
+        <div class="step"><b>02</b><span><strong>双向同步</strong> — figwright 连接 Figma 与代码，design-tokens 导出令牌。</span></div>
+        <div class="step"><b>03</b><span><strong>组件落地</strong> — Radix / Base UI 打地基，Chakra / Semi 快速成型。</span></div>
+        <div class="step"><b>04</b><span><strong>上线检查</strong> — Front-End-Checklist 兼顾人类与 Agent，逐项验收。</span></div></div></article>
+    </div>
+  </section>
+
+  <section id="library" class="reveal">
+    <div class="sec-head"><div><div class="kicker">05 · Open Source Library</div><h2>开源项目<br><em>检索库</em></h2></div>
+    <p>长期收录的 31 个项目，按 AI、前端、设计分类。搜索、筛选、排序、收藏都在这一屏完成；收藏会保存在本机，并可一键复制成试用清单发给 bobo。</p></div>
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="搜索项目、用途、语言…（按 / 快速聚焦）">
+      <div class="chips" id="catChips"></div>
+      <select id="sort"><option value="stars">按 Star</option><option value="pushed">按最近更新</option><option value="name">按名称</option></select>
+    </div>
+    <p id="line" style="color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:13px"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">没有找到匹配的项目，换个关键词试试。</div>
+  </section>
+
+  <section id="method" class="reveal">
+    <div class="sec-head"><div><div class="kicker">06 · Playbook</div><h2>如何榨干<br><em>GitHub</em></h2></div>
+    <p>GitHub 不只是代码仓库，更是搜索雷达、产品研究库和自动化工作台。八招，把它用成你的第二大脑。</p></div>
+    <div class="method">
+      <article><div class="n">01</div><h3>固定搜索雷达</h3><p>保存多组 topic + stars + pushed 条件，每天只看增量，不刷信息流。</p></article>
+      <article><div class="n">02</div><h3>分类而非收藏</h3><p>每个项目记录用途、场景、许可证与替代方案，否则 Star 再多也找不回。</p></article>
+      <article><div class="n">03</div><h3>先看官网再看代码</h3><p>官网、演示与文档决定它能不能用；没有官网的，明确标注再判断。</p></article>
+      <article><div class="n">04</div><h3>25 分钟试用制</h3><p>每个候选只给 25 分钟。跑不起来或价值不清，立刻放弃，不恋战。</p></article>
+      <article><div class="n">05</div><h3>看维护信号</h3><p>最近推送、Issue 响应与 Release 节奏，比 Star 总数更能预测未来。</p></article>
+      <article><div class="n">06</div><h3>许可证先行</h3><p>商用前先确认 MIT / Apache / AGPL 边界，避免把风险带进产品。</p></article>
+      <article><div class="n">07</div><h3>组装流水线</h3><p>工具的价值在串联：感知 → 执行 → 数据 → 交付，形成闭环。</p></article>
+      <article><div class="n">08</div><h3>写回结论</h3><p>试完标注状态与一句结论。检索库因此越用越聪明，而不是越堆越乱。</p></article>
+    </div>
+  </section>
+
+  <section id="daily" class="reveal">
+    <div class="daily">
+      <div class="kicker" style="color:var(--amber)">07 · Daily Radar · 每天 08:14</div>
+      <h2>你醒来之前，<br>雷达已经扫完。</h2>
+      <p>bobo 每天早上为 Danny 整理 GitHub 资讯：热门开源、短视频工具、企业智能化、个人生产效率与革命性开源产品。每个重点项目都核对官方入口，写清核心价值、具体用途、Danny 可以怎么用与注意事项，最后只推荐当天最值得试的 1–3 个。</p>
+      <div class="chips" style="margin-top:24px"><span>热门开源</span><span>短视频</span><span>企业智能化</span><span>个人生产力</span><span>革命性产品</span><span>AI · 前端 · 设计</span></div>
+      <div class="actions" style="margin-bottom:0"><a class="btn primary" href="#cockpit">回到今日驾驶舱 ↑</a><a class="btn" href="https://github.com/dannyandlidongfeng-hash" target="_blank" rel="noreferrer" style="color:#fff6e3">我的 GitHub</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="big">DANNY<em>.</em></div>
+    <div class="footrow">
+      <span>AI × 产品设计 × 前端 — 把好工具，变成自己的系统。</span>
+      <span>由 bobo 维护 · 数据更新 2027-01-01 · GitHub Pages</span>
+      <a href="#top" style="font-weight:900;text-decoration:none">回到顶部 ↑</a>
+    </div>
+  </footer>
+</main>
+
+<div class="palette" id="palette" role="dialog" aria-label="全站搜索">
+  <div class="pbox">
+    <input id="pinput" placeholder="搜索项目、赛道、工作流、入口…（Esc 关闭）">
+    <div id="presults"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
 <script>
-const projects=[{"category": "AI", "repo": "NousResearch/hermes-agent", "url": "https://github.com/NousResearch/hermes-agent", "purpose": "可成长的个人 AI Agent", "why": "研究个人智能体的记忆、工具与长期陪伴形态", "stars": 278723, "language": "Python", "pushed": "2027-01-01", "license": "NOASSERTION", "status": "待试用", "description": "The agent that grows with you"}, {"category": "AI", "repo": "Panniantong/Agent-Reach", "url": "https://github.com/Panniantong/Agent-Reach", "purpose": "让 Agent 读取和搜索多平台互联网内容", "why": "适合做信息检索与舆情/内容研究", "stars": 132080, "language": "Python", "pushed": "2026-12-28", "license": "MIT", "status": "待试用", "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees."}, {"category": "AI", "repo": "mvanhorn/last30days-skill", "url": "https://github.com/mvanhorn/last30days-skill", "purpose": "跨 Reddit、X、YouTube 等平台的 Agent 搜索技能", "why": "适合快速了解一个主题最近的真实讨论", "stars": 89295, "language": "Python", "pushed": "2027-01-01", "license": "MIT", "status": "待试用", "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources."}, {"category": "AI", "repo": "hugohe3/ppt-master", "url": "https://github.com/hugohe3/ppt-master", "purpose": "把文档或主题转成原生 PowerPoint", "why": "直接提升汇报与方案制作效率", "stars": 88025, "language": "Python", "pushed": "2027-01-01", "license": "MIT", "status": "待试用", "description": "AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and tables on demand, audio narration from speaker notes, and support for your own .pptx templates. · by Hugo He"}, {"category": "AI", "repo": "ccch1mneyyy/dsh-Go", "url": "https://github.com/ccch1mneyyy/dsh-Go", "purpose": "在手机上运行或遥控电脑上的编程 Agent", "why": "适合研究跨设备 Agent 工作流", "stars": 88516, "language": "Dart", "pushed": "2027-01-01", "license": "AGPL-3.0", "status": "待试用", "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。"}, {"category": "AI", "repo": "shareAI-lab/learn-claude-code", "url": "https://github.com/shareAI-lab/learn-claude-code", "purpose": "从零实现 Claude Code 式 Agent Harness", "why": "适合理解编程 Agent 的核心机制", "stars": 82236, "language": "Python", "pushed": "2026-11-15", "license": "MIT", "status": "待试用", "description": "Bash is all you need -  A nano claude code–like 「agent harness」, built from 0 to 1"}, {"category": "AI", "repo": "bojieli/ai-agent-book", "url": "https://github.com/bojieli/ai-agent-book", "purpose": "《深入理解 AI Agent》开源书与配套代码", "why": "系统学习 Agent 设计原理与工程实践", "stars": 62677, "language": "Python", "pushed": "2026-12-16", "license": "Apache-2.0", "status": "待试用", "description": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码"}, {"category": "AI", "repo": "HKUDS/nanobot", "url": "https://github.com/HKUDS/nanobot", "purpose": "轻量开源个人 Agent", "why": "适合拆解个人智能体的最小可用架构", "stars": 51171, "language": "Python", "pushed": "2027-01-01", "license": "MIT", "status": "待试用", "description": "Your lightweight open-source personal agent."}, {"category": "AI", "repo": "zhayujie/CowAgent", "url": "https://github.com/zhayujie/CowAgent", "purpose": "带记忆、知识、工具与多 Agent 的个人助手", "why": "与 bobo 的个人智能体定位接近，值得对照", "stars": 48667, "language": "Python", "pushed": "2027-01-01", "license": "MIT", "status": "待试用", "description": "Open-source personal AI assistant & Agent Harness. Plans tasks, runs tools and skills, self-evolves with memory and knowledge. Multi-agent, multi-model, multi-channel. Lightweight, extensible, one-line install."}, {"category": "前端", "repo": "thedaviddias/Front-End-Checklist", "url": "https://github.com/thedaviddias/Front-End-Checklist", "purpose": "现代 Web 开发检查清单，兼顾人类与 AI Agent", "why": "可直接变成项目上线前的检查流程", "stars": 75128, "language": "MDX", "pushed": "2026-12-06", "license": "MIT", "status": "待试用", "description": "🗂 The essential checklist for modern web development, for humans and AI agents"}, {"category": "前端", "repo": "ionic-team/ionic-framework", "url": "https://github.com/ionic-team/ionic-framework", "purpose": "跨平台 UI 工具包，构建 iOS、Android 与 PWA", "why": "适合一套代码覆盖多端产品", "stars": 52895, "language": "TypeScript", "pushed": "2027-01-01", "license": "MIT", "status": "待试用", "description": "A powerful cross-platform UI toolkit for building native-quality iOS, Android, and Progressive Web Apps with HTML, CSS, and JavaScript."}, {"category": "前端", "repo": "chakra-ui/chakra-ui", "url": "https://github.com/chakra-ui/chakra-ui", "purpose": "面向 SaaS 产品的 React 组件系统", "why": "快速搭建产品界面与设计系统", "stars": 40840, "language": "TypeScript", "pushed": "2027-01-01", "license": "MIT", "status": "待试用", "description": "Chakra UI is a component system for building SaaS products with speed ⚡️"}, {"category": "前端", "repo": "lucide-icons/lucide", "url": "https://github.com/lucide-icons/lucide", "purpose": "社区维护的一致性图标库", "why": "产品界面图标的稳定基础选择", "stars": 26933, "language": "TypeScript", "pushed": "2026-12-31", "license": "NOASSERTION", "status": "待试用", "description": "Beautiful & consistent icon toolkit made by the community. Lucide is an open-source icon library that provides 2000+ vector (svg) files for displaying icons and symbols in digital and non-digital projects."}, {"category": "前端", "repo": "radix-ui/primitives", "url": "https://github.com/radix-ui/primitives", "purpose": "无样式、可访问的 UI 基础组件", "why": "适合自建设计系统时打地基", "stars": 20003, "language": "TypeScript", "pushed": "2026-12-28", "license": "MIT", "status": "待试用", "description": "Radix Primitives is an open-source UI component library for building high-quality, accessible design systems and web apps. Maintained by @workos."}, {"category": "前端", "repo": "tusen-ai/naive-ui", "url": "https://github.com/tusen-ai/naive-ui", "purpose": "Vue 3 组件库，主题可定制", "why": "Vue 项目的完整组件方案", "stars": 18654, "language": "TypeScript", "pushed": "2026-11-14", "license": "MIT", "status": "待试用", "description": "A Vue 3 Component Library. Fairly Complete. Theme Customizable. Uses TypeScript. Fast."}, {"category": "前端", "repo": "adobe/react-spectrum", "url": "https://github.com/adobe/react-spectrum", "purpose": "Adobe 的可访问、跨设备 React 组件与工具", "why": "学习成熟设计系统的可访问性实现", "stars": 16188, "language": "TypeScript", "pushed": "2026-12-30", "license": "Apache-2.0", "status": "待试用", "description": "A collection of libraries and tools that help you build adaptive, accessible, and robust user experiences."}, {"category": "前端", "repo": "tamagui/tamagui", "url": "https://github.com/tamagui/tamagui", "purpose": "React 与 React Native 共用样式和 UI", "why": "适合 Web 与移动端共用一套界面", "stars": 14358, "language": "TypeScript", "pushed": "2026-12-26", "license": "MIT", "status": "待试用", "description": "Style React fast with 100% parity on React Native, an optional UI kit, and optimizing compiler."}, {"category": "前端", "repo": "assistant-ui/assistant-ui", "url": "https://github.com/assistant-ui/assistant-ui", "purpose": "React AI 聊天界面库", "why": "快速搭建 Agent 对话产品界面", "stars": 13863, "language": "TypeScript", "pushed": "2027-01-01", "license": "MIT", "status": "待试用", "description": "Typescript/React Library for AI Chat 💬🚀"}, {"category": "前端", "repo": "bilalgursen/liquid-glass", "url": "https://github.com/bilalgursen/liquid-glass", "purpose": "React 液态玻璃 WebGL 控件", "why": "探索新一代玻璃质感交互效果", "stars": 8562, "language": "TypeScript", "pushed": "2026-12-27", "license": "MIT", "status": "待试用", "description": "Open-source glass controls for React: every button, switch and slider is a refracting WebGL lens with spring physics."}, {"category": "设计", "repo": "VoltAgent/awesome-design-md", "url": "https://github.com/VoltAgent/awesome-design-md", "purpose": "热门品牌设计系统的 DESIGN.md 集合", "why": "让编程 Agent 按品牌设计规范生成界面", "stars": 150187, "language": "—", "pushed": "2026-12-21", "license": "MIT", "status": "待试用", "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI."}, {"category": "设计", "repo": "Leonxlnx/taste-skill", "url": "https://github.com/Leonxlnx/taste-skill", "purpose": "给编程 Agent 审美与美术指导的技能", "why": "减少 AI 生成界面的模板感", "stars": 136188, "language": "JavaScript", "pushed": "2027-01-01", "license": "MIT", "status": "待试用", "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages"}, {"category": "设计", "repo": "mui/material-ui", "url": "https://github.com/mui/material-ui", "purpose": "Material Design 的 React 组件库", "why": "成熟、完整的大型产品组件方案", "stars": 99620, "language": "JavaScript", "pushed": "2027-01-01", "license": "MIT", "status": "待试用", "description": "Material UI: Comprehensive React component library that implements Google's Material Design. Free forever."}, {"category": "设计", "repo": "saadeghi/daisyui", "url": "https://github.com/saadeghi/daisyui", "purpose": "Tailwind CSS 组件库", "why": "快速搭建美观的 Tailwind 界面", "stars": 43314, "language": "JavaScript", "pushed": "2026-12-10", "license": "MIT", "status": "待试用", "description": "🌼 🌼 🌼 🌼 🌼  The most popular, free and open-source Tailwind CSS component library"}, {"category": "设计", "repo": "onlook-dev/onlook", "url": "https://github.com/onlook-dev/onlook", "purpose": "面向设计师的开源 AI 设计开发工具", "why": "可视化编辑并直接修改真实代码", "stars": 28854, "language": "TypeScript", "pushed": "2026-12-31", "license": "Apache-2.0", "status": "待试用", "description": "The Developer Tool for Designers • An Open-Source AI-First Design tool • Visually build, style, and edit your code with AI • World's best, top-most agent recommended #1 Developer tool for Designers and Visual Engineers to design with Real Code."}, {"category": "设计", "repo": "primer/css", "url": "https://github.com/primer/css", "purpose": "GitHub Primer 设计系统的 CSS 实现", "why": "学习大型产品设计系统的规范落地", "stars": 13074, "language": "SCSS", "pushed": "2026-12-30", "license": "MIT", "status": "待试用", "description": "Primer is GitHub's design system. This is the CSS implementation"}, {"category": "设计", "repo": "markmead/hyperui", "url": "https://github.com/markmead/hyperui", "purpose": "免费 Tailwind CSS v4 组件集合", "why": "快速拼装营销页与产品界面", "stars": 12303, "language": "TypeScript", "pushed": "2026-12-30", "license": "MIT", "status": "待试用", "description": "Free Tailwind CSS v4 components for your next project, designed to enhance your web development with the latest features and styles 🚀"}, {"category": "设计", "repo": "mui/base-ui", "url": "https://github.com/mui/base-ui", "purpose": "无样式、可访问的 UI 基础组件", "why": "自建设计系统的新一代基础层", "stars": 11800, "language": "TypeScript", "pushed": "2027-01-01", "license": "MIT", "status": "待试用", "description": "Unstyled UI components for building accessible web apps and design systems. From the creators of Radix, Floating UI, and Material UI."}, {"category": "设计", "repo": "DouyinFE/semi-design", "url": "https://github.com/DouyinFE/semi-design", "purpose": "现代设计系统与 React UI 库，含大量 Design Tokens", "why": "研究 Design to Code 与 AI 友好型设计系统", "stars": 11100, "language": "TypeScript", "pushed": "2026-12-30", "license": "NOASSERTION", "status": "待试用", "description": "🚀A modern, comprehensive, flexible design system and React UI library, AI-friendly built-in.🎨Provide 3000+ Design Tokens, easy to build your design system. Make Semi Design to Any Design.🧑🏻‍💻 Design to Code in one click"}, {"category": "设计", "repo": "awdr74100/figwright", "url": "https://github.com/awdr74100/figwright", "purpose": "双向 Figma MCP Server", "why": "在 Figma 与代码之间双向同步，契合 AI 工作流", "stars": 1878, "language": "TypeScript", "pushed": "2027-01-01", "license": "MIT", "status": "待试用", "description": "Free, two-way Figma MCP server. Turn designs into framework-aware code, and push code back to the canvas. Works with Claude Code, Cursor, Codex, and any MCP client."}, {"category": "设计", "repo": "lukasoppermann/design-tokens", "url": "https://github.com/lukasoppermann/design-tokens", "purpose": "把 Figma 设计令牌导出为 JSON", "why": "打通设计规范与前端代码", "stars": 1136, "language": "TypeScript", "pushed": "2026-02-16", "license": "MIT", "status": "待试用", "description": "🎨 Figma plugin to export design tokens to json in an amazon style dictionary compatible format."}, {"category": "设计", "repo": "yuanqing/create-figma-plugin", "url": "https://github.com/yuanqing/create-figma-plugin", "purpose": "Figma 插件与 Widget 开发工具包", "why": "自己开发 Figma 插件时的脚手架", "stars": 1125, "language": "TypeScript", "pushed": "2026-03-21", "license": "MIT", "status": "待试用", "description": ":battery: The comprehensive toolkit for developing plugins and widgets for Figma"}],weekly=[{"repo": "anomalyco/bloodshot", "url": "https://github.com/anomalyco/bloodshot", "stars": 8902, "created": "2026-12-25", "language": "C", "tag": "创意工具", "title": "用代码做电影工作室", "why": "本周新建项目中热度最高，代码优先的影视创作工具，值得观察创作软件的新形态。", "official": "", "official_label": "无独立官网 · 官方发布清单", "official_url": "https://anoma.ly/release/bloodshot/cli/stable.json", "value": "把 3D 建模、路径追踪、物理、2D 动效、合成、剪辑与声音放进同一套代码，用写代码代替多软件切换来做影片；逐帧确定性渲染。", "uses": "产品发布短片、品牌动态视觉、程序化 3D 场景、数据驱动动画、批量生成参数化视频素材。", "danny": "让 Agent 先写小型产品概念片或网站 Hero 动效，再参数化调整材质、灯光、镜头与节奏；研究设计工具 Agent 化。", "caution": "早期 0.1.0，1.0 前可能大幅变化；CLI 主要面向 macOS arm64 与 Linux x86_64，Blood 语言也很新。"}, {"repo": "context-dot-dev/blood-browser", "url": "https://github.com/context-dot-dev/blood-browser", "stars": 6214, "created": "2026-12-25", "language": "JavaScript", "tag": "AI Agent", "title": "为 Agent 而生的无头浏览器", "why": "HTML、Markdown、截图、Playwright 与 MCP 合一，正中 Agent 浏览网页的基础设施。", "official": "https://bloodbrowser.context.dev", "official_label": "官方网站", "official_url": "https://bloodbrowser.context.dev", "value": "从零编写的无头浏览器，单文件约 26 MB、不内嵌 Chromium，却能执行 JS 并输出 HTML、Markdown、截图、PDF 与结构化 JSON，兼容 Playwright、Puppeteer、Selenium 与 MCP。", "uses": "网页抓取、竞品监测、批量截图、前端回归检查、Agent 浏览网页、网页转 Markdown。", "danny": "接入 Claude Code / Codex 的 MCP，低成本读取网页、截取竞品界面、批量收集设计参考。", "caution": "与 Chrome 的布局细节仍有差异；不抓音视频、无 stealth；TLS 未审计，不要处理秘密信息。"}, {"repo": "DeadInternetStudios/wet-pixels", "url": "https://github.com/DeadInternetStudios/wet-pixels", "stars": 5028, "created": "2026-12-30", "language": "Python", "tag": "AI 设计", "title": "带动态光影的像素艺术技能", "why": "AI Agent 技能加 Python 工具包，把像素画、法线贴图与实时光影连成工作流。", "official": "", "official_label": "无独立官网 · 官方 Release", "official_url": "https://github.com/DeadInternetStudios/wet-pixels/releases/tag/v0.2.0-alpha.1", "value": "让像素画保留图层、枢轴、手脚位置与动画时序，成为可编辑的智能对象；导出 Sprite Sheet，并在 Godot 中接受实时 3D 光照与天气。", "uses": "像素角色与场景、动画修正、Aseprite 导入、Sprite Sheet 导出、Godot 动态光影。", "danny": "作为 Agent Skill 进入设计生产的样本，生成像素素材、图标动画、网站彩蛋与品牌视觉。", "caution": "0.2.0-alpha.1；需 Python 3.10+ 与 Pillow，光照天气依赖 Godot 4.8；美术素材商用需核对 NOTICE。"}, {"repo": "andrew-babo/gflow4ai", "url": "https://github.com/andrew-babo/gflow4ai", "stars": 2170, "created": "2026-12-29", "language": "TypeScript", "tag": "AI 影像", "title": "让 Agent 生成图片与视频", "why": "通过 MCP / REST 让 Claude、ChatGPT、Cursor 调用 Google Flow 做影像创作。", "official": "https://gflow4ai.andrewbabo.com", "official_label": "官方网站", "official_url": "https://gflow4ai.andrewbabo.com", "value": "把自己的 Google Flow 账号变成本地创作工作室：提示词界面、任务队列、素材库、多账号，并通过 MCP / REST 让 Agent 批量生成图片和视频。", "uses": "批量产品图、短视频分镜、角色一致性素材、首尾帧视频、视频延长与超分。", "danny": "在 Windows 上连接 Agent，批量生成网站视觉、产品概念图与短视频素材，实验视觉生产流水线。", "caution": "仅 Windows 10/11 x64、public beta；非 Google 官方，自动化可能导致账号受限；安装包未签名。"}, {"repo": "brocketdesign/cat-cursor", "url": "https://github.com/brocketdesign/cat-cursor", "stars": 1886, "created": "2026-12-25", "language": "Swift", "tag": "Mac 体验", "title": "把 Mac 指针变成动画小猫", "why": "小而美、传播性强的桌面体验设计，也能自定义狐狸和兔子样式。", "official": "", "official_label": "无独立官网 · 官方下载", "official_url": "https://github.com/brocketdesign/cat-cursor/releases", "value": "把 Mac / Windows 指针变成追着光标跑的动画猫、狐狸或兔子，可自定义角色、颜色、配件，甚至用自家宠物照片。价值在情绪与传播。", "uses": "个性化桌面、录屏演示记忆点、内容展示、研究小而美产品的动效与传播设计。", "danny": "装在 Mac 上做演示记忆点，并研究它的跟随反应、角色系统与强传播产品设计。", "caution": "macOS 14+ / Windows 10–11；未签名需手动放行；仓库未声明许可证，复用代码前需确认。"}, {"repo": "anomalyco/bleed", "url": "https://github.com/anomalyco/bleed", "stars": 1851, "created": "2026-12-29", "language": "WebGPU", "tag": "设计工具", "title": "人与 Agent 共用的浏览器画布", "why": "布局、修图、实时 Shader 与代码在同一画布，免费且无需账号，最值得你亲自试。", "official": "https://bleed.build", "official_label": "官方网站 / 在线编辑器", "official_url": "https://bleed.build/app", "value": "免费、无需账号、本地优先的浏览器设计工具：布局、修图、实时 Shader 与代码导出共用同一画布，人和 Agent 可通过 MCP 编辑同一文件且可撤销。", "uses": "界面设计、修图、原型、.fig/.psd 导入、导出 React / Tailwind / SwiftUI / Design Tokens。", "danny": "最值得亲自试：做 Figma 之外第二画布，把 Agent 接入 MCP 直接改设计稿并自检。", "caution": "桌面版 alpha；托管 MCP 会在服务器内存处理请求，敏感文件用本地模式；导入保真度需实测。"}, {"repo": "AliSharjeell/BUADive", "url": "https://github.com/AliSharjeell/BUADive", "stars": 1604, "created": "2026-12-25", "language": "Rust", "tag": "Computer Use", "title": "边说边改的极速电脑 Agent", "why": "Rust 构建的 Computer Use Agent，执行中可以语音补充或改变主意。", "official": "", "official_label": "无独立官网 · 官方下载", "official_url": "https://github.com/AliSharjeell/BUADive/releases", "value": "Rust 构建的跨平台 Computer Use Agent：语音边说边执行，执行中可改口、插队或取消，本地语音识别含中文，危险操作前默认确认。", "uses": "语音操控浏览器、文件与桌面应用；把重复桌面操作自动化。", "danny": "评估它与 Muse 工作流的互补，并借鉴语音控制流、中途纠偏与可见性设计。", "caution": "需辅助功能、屏幕录制、麦克风等高权限；截图与转写会发给所选模型；安装包未签名。"}, {"repo": "farrashaykar/not-just-x", "url": "https://github.com/farrashaykar/not-just-x", "stars": 1202, "created": "2026-12-28", "language": "JavaScript", "tag": "Agent Skill", "title": "去掉 AI 味的写作技能", "why": "检测机器写作习惯、保留事实与语气，并已支持中文测试版。", "official": "https://farrashaykar.github.io/not-just-x/", "official_label": "官方体验页", "official_url": "https://farrashaykar.github.io/not-just-x/", "value": "检测机器写作习惯并逐句说明、打分，改写时保留事实、数字与个人语气；提供 Agent Skill、Claude Code 插件、CLI、MCP 与 GitHub Action。", "uses": "网站文案、产品页、UI 微文案、文档与代码注释的发布前润色和事实守恒检查。", "danny": "接入自己的 Agent 工作流作为内容质量层，并用规则库反哺提示词与文案规范。", "caution": "中文仍是 beta；评分是规则命中而非客观质量，改写后仍需人工核对。"}, {"repo": "every-app/openhawk", "url": "https://github.com/every-app/openhawk", "stars": 704, "created": "2026-12-28", "language": "TypeScript", "tag": "开源替代", "title": "更便宜易自托管的 PostHog 替代", "why": "产品分析、错误追踪与会话回放一体，适合独立产品的数据基础设施。", "official": "http://everyapp.com/openhawk", "official_label": "官方产品页", "official_url": "http://everyapp.com/openhawk", "value": "自托管 PostHog 替代：页面浏览、点击、事件、会话回放、错误追踪、仪表盘、SQL 与 MCP，数据留在自己的 Cloudflare，兼容 PostHog SDK。", "uses": "独立产品分析、用户流失定位、会话回放、错误追踪，让 Agent 直接查数据。", "danny": "给网站和未来产品加分析与回放，用数据决定改版，并让 bobo 通过 MCP 查询。", "caution": "非常新；无 feature flags、漏斗、留存、热力图等；需 Cloudflare 付费计划与域名；回放需隐私告知。"}, {"repo": "lusor-ai/phone-cli", "url": "https://github.com/lusor-ai/phone-cli", "stars": 648, "created": "2026-12-25", "language": "Rust", "tag": "移动 Agent", "title": "用命令行控制真 iPhone 与 Android", "why": "通过 CLI 或 MCP 控制真实手机，是移动端 Agent 自动化的新入口。", "official": "https://lusor.ai", "official_label": "官方网站 / 文档", "official_url": "https://docs.lusor.ai/core/phone-cli", "value": "用 CLI / MCP 控制真实 iPhone、Android 与模拟器：读无障碍树、点击、输入、滑动、截图、录制回放；本地模式无需账号，iOS 27+ 免 Xcode。", "uses": "移动端自动化测试、App 数据采集、Agent 操作真机、关键路径回归。", "danny": "让 bobo 在真机验证移动页面、自动截图做设计走查，前端改版后一键验收。", "caution": "旧 iOS 需 Mac + Xcode；真机账号有误操作与隐私风险，用测试账号；云手机付费。"}, {"repo": "fuzionix/muse-os", "url": "https://github.com/fuzionix/muse-os", "stars": 484, "created": "2026-12-27", "language": "Muse Space", "title": "桌面式 Muse 工作空间", "why": "把文件、终端、编辑器、预览和系统状态放进一个桌面式 Muse Space。", "official": "", "official_label": "无独立官网 · 构建指南", "official_url": "https://github.com/fuzionix/muse-os/blob/main/BUILD.md", "value": "桌面式 Muse Space：文件管理、拖拽上传、白名单终端、Monaco 编辑器、文档预览与系统状态，全部仅主人可见。", "uses": "管理 Muse 文件与资源、预览文档、统一查看项目与存储。", "danny": "可让 bobo 按 BUILD.md 分阶段建专属桌面，统一看沟通记忆、项目文件与网站源码。", "caution": "社区项目、非 Meta 官方；不是真操作系统，无 SSH 与任意程序执行；需按文档构建验收。", "tag": "Muse"}, {"repo": "sunmodza/picgrep", "url": "https://github.com/sunmodza/picgrep", "stars": 387, "created": "2026-12-29", "language": "Rust", "tag": "视觉检索", "title": "像 grep 一样搜索本地图片", "why": "按物体、布局、OCR 与 CLIP 语义搜索图片，终端和 Agent 都能用。", "official": "https://sunmodza.github.io/picgrep/", "official_label": "官方网站", "official_url": "https://sunmodza.github.io/picgrep/", "value": "本地图片版 ripgrep：按物体数量、空间关系、OCR 正则、CLIP 语义与相似图搜索；100% 本地只读，提供 Agent Skill 与 MCP，先过滤再给视觉模型。", "uses": "筛截图、设计稿、照片与发票；UI 截图 QA、数据集清洗、查重复图。", "danny": "批量筛设计截图和素材库，让 bobo 先本地过滤再看图，降低视觉模型成本。", "caution": "检测会出错、计数需复核；首次下载模型；一键安装脚本执行前应先审查。"}],fmt=n=>n.toLocaleString('en-US');
-const f=weekly[0];
-document.getElementById('weekly-feature').innerHTML=`<div class="weekly"><article class="feature"><div><span class="tag">本周 No.1 · ${f.tag}</span><h3>${f.title}</h3><p>${f.value}</p></div><div><p><strong>${f.repo}</strong><br>★ ${fmt(f.stars)} · 创建于 ${f.created} · ${f.language}</p><p><a href="${f.official_url}" target="_blank" rel="noreferrer">${f.official_label} →</a>　<a href="${f.url}" target="_blank" rel="noreferrer">GitHub →</a></p></div></article><div class="ranklist">${weekly.slice(1,6).map((p,i)=>`<a class="rank" href="#weekly-${i+2}"><div class="ranknum">0${i+2}</div><div><span class="tag">${p.tag}</span><h3>${p.title}</h3><p>${p.repo} · ${p.created}</p></div><div class="star">★ ${fmt(p.stars)}</div></a>`).join('')}</div></div>`;
-document.getElementById('weekly-more').innerHTML=weekly.map((p,i)=>`<article class="detail" id="weekly-${i+1}"><span class="cat">No.${i+1} · ${p.tag}</span><h3>${p.title}</h3><div class="repo">${p.repo} · ★ ${fmt(p.stars)} · 创建于 ${p.created} · ${p.language}</div><dl><div><dt>核心价值</dt><dd>${p.value}</dd></div><div><dt>具体用途</dt><dd>${p.uses}</dd></div><div><dt>Danny 可以怎么用</dt><dd>${p.danny}</dd></div><div><dt>注意</dt><dd>${p.caution}</dd></div></dl><div class="links"><a class="official" href="${p.official_url}" target="_blank" rel="noreferrer">${p.official_label}</a><a class="github" href="${p.url}" target="_blank" rel="noreferrer">GitHub 仓库</a></div></article>`).join('');
-let category='全部';const grid=document.getElementById('grid'),search=document.getElementById('search'),sort=document.getElementById('sort'),line=document.getElementById('resultline'),empty=document.getElementById('empty');
-function render(){const q=search.value.trim().toLowerCase();let items=projects.filter(p=>(category==='全部'||p.category===category)&&(!q||[p.repo,p.purpose,p.why,p.language,p.description].join(' ').toLowerCase().includes(q)));items.sort((a,b)=>sort.value==='stars'?b.stars-a.stars:sort.value==='pushed'?b.pushed.localeCompare(a.pushed):a.repo.localeCompare(b.repo));line.textContent=`当前显示 ${items.length} 个项目`;empty.style.display=items.length?'none':'block';grid.innerHTML=items.map(p=>`<article class="card"><div class="cardtop"><span class="cat">${p.category}</span><span class="stars">★ ${fmt(p.stars)}</span></div><h3>${p.repo}</h3><p class="purpose">${p.purpose}</p><p class="why">${p.why}</p><div class="meta"><span>${p.language}</span><span>更新 ${p.pushed}</span><span>${p.license}</span><span>${p.status}</span></div><a href="${p.url}" target="_blank" rel="noreferrer">在 GitHub 查看 →</a></article>`).join('')}
-document.getElementById('tabs').addEventListener('click',e=>{if(!e.target.matches('.tab'))return;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));e.target.classList.add('active');category=e.target.dataset.cat;render()});search.addEventListener('input',render);sort.addEventListener('change',render);render();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script></body></html>
+const projects=[
+  {
+    "category": "AI",
+    "repo": "NousResearch/hermes-agent",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "purpose": "可成长的个人 AI Agent",
+    "why": "研究个人智能体的记忆、工具与长期陪伴形态",
+    "stars": 278723,
+    "language": "Python",
+    "pushed": "2027-01-01",
+    "license": "NOASSERTION",
+    "status": "待试用",
+    "description": "The agent that grows with you"
+  },
+  {
+    "category": "AI",
+    "repo": "Panniantong/Agent-Reach",
+    "url": "https://github.com/Panniantong/Agent-Reach",
+    "purpose": "让 Agent 读取和搜索多平台互联网内容",
+    "why": "适合做信息检索与舆情/内容研究",
+    "stars": 132080,
+    "language": "Python",
+    "pushed": "2026-12-28",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees."
+  },
+  {
+    "category": "AI",
+    "repo": "mvanhorn/last30days-skill",
+    "url": "https://github.com/mvanhorn/last30days-skill",
+    "purpose": "跨 Reddit、X、YouTube 等平台的 Agent 搜索技能",
+    "why": "适合快速了解一个主题最近的真实讨论",
+    "stars": 89295,
+    "language": "Python",
+    "pushed": "2027-01-01",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources."
+  },
+  {
+    "category": "AI",
+    "repo": "hugohe3/ppt-master",
+    "url": "https://github.com/hugohe3/ppt-master",
+    "purpose": "把文档或主题转成原生 PowerPoint",
+    "why": "直接提升汇报与方案制作效率",
+    "stars": 88025,
+    "language": "Python",
+    "pushed": "2027-01-01",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and tables on demand, audio narration from speaker notes, and support for your own .pptx templates. · by Hugo He"
+  },
+  {
+    "category": "AI",
+    "repo": "ccch1mneyyy/dsh-Go",
+    "url": "https://github.com/ccch1mneyyy/dsh-Go",
+    "purpose": "在手机上运行或遥控电脑上的编程 Agent",
+    "why": "适合研究跨设备 Agent 工作流",
+    "stars": 88516,
+    "language": "Dart",
+    "pushed": "2027-01-01",
+    "license": "AGPL-3.0",
+    "status": "待试用",
+    "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。"
+  },
+  {
+    "category": "AI",
+    "repo": "shareAI-lab/learn-claude-code",
+    "url": "https://github.com/shareAI-lab/learn-claude-code",
+    "purpose": "从零实现 Claude Code 式 Agent Harness",
+    "why": "适合理解编程 Agent 的核心机制",
+    "stars": 82236,
+    "language": "Python",
+    "pushed": "2026-11-15",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "Bash is all you need -  A nano claude code–like 「agent harness」, built from 0 to 1"
+  },
+  {
+    "category": "AI",
+    "repo": "bojieli/ai-agent-book",
+    "url": "https://github.com/bojieli/ai-agent-book",
+    "purpose": "《深入理解 AI Agent》开源书与配套代码",
+    "why": "系统学习 Agent 设计原理与工程实践",
+    "stars": 62677,
+    "language": "Python",
+    "pushed": "2026-12-16",
+    "license": "Apache-2.0",
+    "status": "待试用",
+    "description": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码"
+  },
+  {
+    "category": "AI",
+    "repo": "HKUDS/nanobot",
+    "url": "https://github.com/HKUDS/nanobot",
+    "purpose": "轻量开源个人 Agent",
+    "why": "适合拆解个人智能体的最小可用架构",
+    "stars": 51171,
+    "language": "Python",
+    "pushed": "2027-01-01",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "Your lightweight open-source personal agent."
+  },
+  {
+    "category": "AI",
+    "repo": "zhayujie/CowAgent",
+    "url": "https://github.com/zhayujie/CowAgent",
+    "purpose": "带记忆、知识、工具与多 Agent 的个人助手",
+    "why": "与 bobo 的个人智能体定位接近，值得对照",
+    "stars": 48667,
+    "language": "Python",
+    "pushed": "2027-01-01",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "Open-source personal AI assistant & Agent Harness. Plans tasks, runs tools and skills, self-evolves with memory and knowledge. Multi-agent, multi-model, multi-channel. Lightweight, extensible, one-line install."
+  },
+  {
+    "category": "前端",
+    "repo": "thedaviddias/Front-End-Checklist",
+    "url": "https://github.com/thedaviddias/Front-End-Checklist",
+    "purpose": "现代 Web 开发检查清单，兼顾人类与 AI Agent",
+    "why": "可直接变成项目上线前的检查流程",
+    "stars": 75128,
+    "language": "MDX",
+    "pushed": "2026-12-06",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "🗂 The essential checklist for modern web development, for humans and AI agents"
+  },
+  {
+    "category": "前端",
+    "repo": "ionic-team/ionic-framework",
+    "url": "https://github.com/ionic-team/ionic-framework",
+    "purpose": "跨平台 UI 工具包，构建 iOS、Android 与 PWA",
+    "why": "适合一套代码覆盖多端产品",
+    "stars": 52895,
+    "language": "TypeScript",
+    "pushed": "2027-01-01",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "A powerful cross-platform UI toolkit for building native-quality iOS, Android, and Progressive Web Apps with HTML, CSS, and JavaScript."
+  },
+  {
+    "category": "前端",
+    "repo": "chakra-ui/chakra-ui",
+    "url": "https://github.com/chakra-ui/chakra-ui",
+    "purpose": "面向 SaaS 产品的 React 组件系统",
+    "why": "快速搭建产品界面与设计系统",
+    "stars": 40840,
+    "language": "TypeScript",
+    "pushed": "2027-01-01",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "Chakra UI is a component system for building SaaS products with speed ⚡️"
+  },
+  {
+    "category": "前端",
+    "repo": "lucide-icons/lucide",
+    "url": "https://github.com/lucide-icons/lucide",
+    "purpose": "社区维护的一致性图标库",
+    "why": "产品界面图标的稳定基础选择",
+    "stars": 26933,
+    "language": "TypeScript",
+    "pushed": "2026-12-31",
+    "license": "NOASSERTION",
+    "status": "待试用",
+    "description": "Beautiful & consistent icon toolkit made by the community. Lucide is an open-source icon library that provides 2000+ vector (svg) files for displaying icons and symbols in digital and non-digital projects."
+  },
+  {
+    "category": "前端",
+    "repo": "radix-ui/primitives",
+    "url": "https://github.com/radix-ui/primitives",
+    "purpose": "无样式、可访问的 UI 基础组件",
+    "why": "适合自建设计系统时打地基",
+    "stars": 20003,
+    "language": "TypeScript",
+    "pushed": "2026-12-28",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "Radix Primitives is an open-source UI component library for building high-quality, accessible design systems and web apps. Maintained by @workos."
+  },
+  {
+    "category": "前端",
+    "repo": "tusen-ai/naive-ui",
+    "url": "https://github.com/tusen-ai/naive-ui",
+    "purpose": "Vue 3 组件库，主题可定制",
+    "why": "Vue 项目的完整组件方案",
+    "stars": 18654,
+    "language": "TypeScript",
+    "pushed": "2026-11-14",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "A Vue 3 Component Library. Fairly Complete. Theme Customizable. Uses TypeScript. Fast."
+  },
+  {
+    "category": "前端",
+    "repo": "adobe/react-spectrum",
+    "url": "https://github.com/adobe/react-spectrum",
+    "purpose": "Adobe 的可访问、跨设备 React 组件与工具",
+    "why": "学习成熟设计系统的可访问性实现",
+    "stars": 16188,
+    "language": "TypeScript",
+    "pushed": "2026-12-30",
+    "license": "Apache-2.0",
+    "status": "待试用",
+    "description": "A collection of libraries and tools that help you build adaptive, accessible, and robust user experiences."
+  },
+  {
+    "category": "前端",
+    "repo": "tamagui/tamagui",
+    "url": "https://github.com/tamagui/tamagui",
+    "purpose": "React 与 React Native 共用样式和 UI",
+    "why": "适合 Web 与移动端共用一套界面",
+    "stars": 14358,
+    "language": "TypeScript",
+    "pushed": "2026-12-26",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "Style React fast with 100% parity on React Native, an optional UI kit, and optimizing compiler."
+  },
+  {
+    "category": "前端",
+    "repo": "assistant-ui/assistant-ui",
+    "url": "https://github.com/assistant-ui/assistant-ui",
+    "purpose": "React AI 聊天界面库",
+    "why": "快速搭建 Agent 对话产品界面",
+    "stars": 13863,
+    "language": "TypeScript",
+    "pushed": "2027-01-01",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "Typescript/React Library for AI Chat 💬🚀"
+  },
+  {
+    "category": "前端",
+    "repo": "bilalgursen/liquid-glass",
+    "url": "https://github.com/bilalgursen/liquid-glass",
+    "purpose": "React 液态玻璃 WebGL 控件",
+    "why": "探索新一代玻璃质感交互效果",
+    "stars": 8562,
+    "language": "TypeScript",
+    "pushed": "2026-12-27",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "Open-source glass controls for React: every button, switch and slider is a refracting WebGL lens with spring physics."
+  },
+  {
+    "category": "设计",
+    "repo": "VoltAgent/awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md",
+    "purpose": "热门品牌设计系统的 DESIGN.md 集合",
+    "why": "让编程 Agent 按品牌设计规范生成界面",
+    "stars": 150187,
+    "language": "—",
+    "pushed": "2026-12-21",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI."
+  },
+  {
+    "category": "设计",
+    "repo": "Leonxlnx/taste-skill",
+    "url": "https://github.com/Leonxlnx/taste-skill",
+    "purpose": "给编程 Agent 审美与美术指导的技能",
+    "why": "减少 AI 生成界面的模板感",
+    "stars": 136188,
+    "language": "JavaScript",
+    "pushed": "2027-01-01",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages"
+  },
+  {
+    "category": "设计",
+    "repo": "mui/material-ui",
+    "url": "https://github.com/mui/material-ui",
+    "purpose": "Material Design 的 React 组件库",
+    "why": "成熟、完整的大型产品组件方案",
+    "stars": 99620,
+    "language": "JavaScript",
+    "pushed": "2027-01-01",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "Material UI: Comprehensive React component library that implements Google's Material Design. Free forever."
+  },
+  {
+    "category": "设计",
+    "repo": "saadeghi/daisyui",
+    "url": "https://github.com/saadeghi/daisyui",
+    "purpose": "Tailwind CSS 组件库",
+    "why": "快速搭建美观的 Tailwind 界面",
+    "stars": 43314,
+    "language": "JavaScript",
+    "pushed": "2026-12-10",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "🌼 🌼 🌼 🌼 🌼  The most popular, free and open-source Tailwind CSS component library"
+  },
+  {
+    "category": "设计",
+    "repo": "onlook-dev/onlook",
+    "url": "https://github.com/onlook-dev/onlook",
+    "purpose": "面向设计师的开源 AI 设计开发工具",
+    "why": "可视化编辑并直接修改真实代码",
+    "stars": 28854,
+    "language": "TypeScript",
+    "pushed": "2026-12-31",
+    "license": "Apache-2.0",
+    "status": "待试用",
+    "description": "The Developer Tool for Designers • An Open-Source AI-First Design tool • Visually build, style, and edit your code with AI • World's best, top-most agent recommended #1 Developer tool for Designers and Visual Engineers to design with Real Code."
+  },
+  {
+    "category": "设计",
+    "repo": "primer/css",
+    "url": "https://github.com/primer/css",
+    "purpose": "GitHub Primer 设计系统的 CSS 实现",
+    "why": "学习大型产品设计系统的规范落地",
+    "stars": 13074,
+    "language": "SCSS",
+    "pushed": "2026-12-30",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "Primer is GitHub's design system. This is the CSS implementation"
+  },
+  {
+    "category": "设计",
+    "repo": "markmead/hyperui",
+    "url": "https://github.com/markmead/hyperui",
+    "purpose": "免费 Tailwind CSS v4 组件集合",
+    "why": "快速拼装营销页与产品界面",
+    "stars": 12303,
+    "language": "TypeScript",
+    "pushed": "2026-12-30",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "Free Tailwind CSS v4 components for your next project, designed to enhance your web development with the latest features and styles 🚀"
+  },
+  {
+    "category": "设计",
+    "repo": "mui/base-ui",
+    "url": "https://github.com/mui/base-ui",
+    "purpose": "无样式、可访问的 UI 基础组件",
+    "why": "自建设计系统的新一代基础层",
+    "stars": 11800,
+    "language": "TypeScript",
+    "pushed": "2027-01-01",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "Unstyled UI components for building accessible web apps and design systems. From the creators of Radix, Floating UI, and Material UI."
+  },
+  {
+    "category": "设计",
+    "repo": "DouyinFE/semi-design",
+    "url": "https://github.com/DouyinFE/semi-design",
+    "purpose": "现代设计系统与 React UI 库，含大量 Design Tokens",
+    "why": "研究 Design to Code 与 AI 友好型设计系统",
+    "stars": 11100,
+    "language": "TypeScript",
+    "pushed": "2026-12-30",
+    "license": "NOASSERTION",
+    "status": "待试用",
+    "description": "🚀A modern, comprehensive, flexible design system and React UI library, AI-friendly built-in.🎨Provide 3000+ Design Tokens, easy to build your design system. Make Semi Design to Any Design.🧑🏻‍💻 Design to Code in one click"
+  },
+  {
+    "category": "设计",
+    "repo": "awdr74100/figwright",
+    "url": "https://github.com/awdr74100/figwright",
+    "purpose": "双向 Figma MCP Server",
+    "why": "在 Figma 与代码之间双向同步，契合 AI 工作流",
+    "stars": 1878,
+    "language": "TypeScript",
+    "pushed": "2027-01-01",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "Free, two-way Figma MCP server. Turn designs into framework-aware code, and push code back to the canvas. Works with Claude Code, Cursor, Codex, and any MCP client."
+  },
+  {
+    "category": "设计",
+    "repo": "lukasoppermann/design-tokens",
+    "url": "https://github.com/lukasoppermann/design-tokens",
+    "purpose": "把 Figma 设计令牌导出为 JSON",
+    "why": "打通设计规范与前端代码",
+    "stars": 1136,
+    "language": "TypeScript",
+    "pushed": "2026-02-16",
+    "license": "MIT",
+    "status": "待试用",
+    "description": "🎨 Figma plugin to export design tokens to json in an amazon style dictionary compatible format."
+  },
+  {
+    "category": "设计",
+    "repo": "yuanqing/create-figma-plugin",
+    "url": "https://github.com/yuanqing/create-figma-plugin",
+    "purpose": "Figma 插件与 Widget 开发工具包",
+    "why": "自己开发 Figma 插件时的脚手架",
+    "stars": 1125,
+    "language": "TypeScript",
+    "pushed": "2026-03-21",
+    "license": "MIT",
+    "status": "待试用",
+    "description": ":battery: The comprehensive toolkit for developing plugins and widgets for Figma"
+  }
+];
+const weekly=[
+  {
+    "repo": "anomalyco/bloodshot",
+    "url": "https://github.com/anomalyco/bloodshot",
+    "stars": 8902,
+    "created": "2026-12-25",
+    "language": "C",
+    "tag": "创意工具",
+    "title": "用代码做电影工作室",
+    "why": "本周新建项目中热度最高，代码优先的影视创作工具，值得观察创作软件的新形态。",
+    "official": "",
+    "official_label": "无独立官网 · 官方发布清单",
+    "official_url": "https://anoma.ly/release/bloodshot/cli/stable.json",
+    "value": "把 3D 建模、路径追踪、物理、2D 动效、合成、剪辑与声音放进同一套代码，用写代码代替多软件切换来做影片；逐帧确定性渲染。",
+    "uses": "产品发布短片、品牌动态视觉、程序化 3D 场景、数据驱动动画、批量生成参数化视频素材。",
+    "danny": "让 Agent 先写小型产品概念片或网站 Hero 动效，再参数化调整材质、灯光、镜头与节奏；研究设计工具 Agent 化。",
+    "caution": "早期 0.1.0，1.0 前可能大幅变化；CLI 主要面向 macOS arm64 与 Linux x86_64，Blood 语言也很新。"
+  },
+  {
+    "repo": "context-dot-dev/blood-browser",
+    "url": "https://github.com/context-dot-dev/blood-browser",
+    "stars": 6214,
+    "created": "2026-12-25",
+    "language": "JavaScript",
+    "tag": "AI Agent",
+    "title": "为 Agent 而生的无头浏览器",
+    "why": "HTML、Markdown、截图、Playwright 与 MCP 合一，正中 Agent 浏览网页的基础设施。",
+    "official": "https://bloodbrowser.context.dev",
+    "official_label": "官方网站",
+    "official_url": "https://bloodbrowser.context.dev",
+    "value": "从零编写的无头浏览器，单文件约 26 MB、不内嵌 Chromium，却能执行 JS 并输出 HTML、Markdown、截图、PDF 与结构化 JSON，兼容 Playwright、Puppeteer、Selenium 与 MCP。",
+    "uses": "网页抓取、竞品监测、批量截图、前端回归检查、Agent 浏览网页、网页转 Markdown。",
+    "danny": "接入 Claude Code / Codex 的 MCP，低成本读取网页、截取竞品界面、批量收集设计参考。",
+    "caution": "与 Chrome 的布局细节仍有差异；不抓音视频、无 stealth；TLS 未审计，不要处理秘密信息。"
+  },
+  {
+    "repo": "DeadInternetStudios/wet-pixels",
+    "url": "https://github.com/DeadInternetStudios/wet-pixels",
+    "stars": 5028,
+    "created": "2026-12-30",
+    "language": "Python",
+    "tag": "AI 设计",
+    "title": "带动态光影的像素艺术技能",
+    "why": "AI Agent 技能加 Python 工具包，把像素画、法线贴图与实时光影连成工作流。",
+    "official": "",
+    "official_label": "无独立官网 · 官方 Release",
+    "official_url": "https://github.com/DeadInternetStudios/wet-pixels/releases/tag/v0.2.0-alpha.1",
+    "value": "让像素画保留图层、枢轴、手脚位置与动画时序，成为可编辑的智能对象；导出 Sprite Sheet，并在 Godot 中接受实时 3D 光照与天气。",
+    "uses": "像素角色与场景、动画修正、Aseprite 导入、Sprite Sheet 导出、Godot 动态光影。",
+    "danny": "作为 Agent Skill 进入设计生产的样本，生成像素素材、图标动画、网站彩蛋与品牌视觉。",
+    "caution": "0.2.0-alpha.1；需 Python 3.10+ 与 Pillow，光照天气依赖 Godot 4.8；美术素材商用需核对 NOTICE。"
+  },
+  {
+    "repo": "andrew-babo/gflow4ai",
+    "url": "https://github.com/andrew-babo/gflow4ai",
+    "stars": 2170,
+    "created": "2026-12-29",
+    "language": "TypeScript",
+    "tag": "AI 影像",
+    "title": "让 Agent 生成图片与视频",
+    "why": "通过 MCP / REST 让 Claude、ChatGPT、Cursor 调用 Google Flow 做影像创作。",
+    "official": "https://gflow4ai.andrewbabo.com",
+    "official_label": "官方网站",
+    "official_url": "https://gflow4ai.andrewbabo.com",
+    "value": "把自己的 Google Flow 账号变成本地创作工作室：提示词界面、任务队列、素材库、多账号，并通过 MCP / REST 让 Agent 批量生成图片和视频。",
+    "uses": "批量产品图、短视频分镜、角色一致性素材、首尾帧视频、视频延长与超分。",
+    "danny": "在 Windows 上连接 Agent，批量生成网站视觉、产品概念图与短视频素材，实验视觉生产流水线。",
+    "caution": "仅 Windows 10/11 x64、public beta；非 Google 官方，自动化可能导致账号受限；安装包未签名。"
+  },
+  {
+    "repo": "brocketdesign/cat-cursor",
+    "url": "https://github.com/brocketdesign/cat-cursor",
+    "stars": 1886,
+    "created": "2026-12-25",
+    "language": "Swift",
+    "tag": "Mac 体验",
+    "title": "把 Mac 指针变成动画小猫",
+    "why": "小而美、传播性强的桌面体验设计，也能自定义狐狸和兔子样式。",
+    "official": "",
+    "official_label": "无独立官网 · 官方下载",
+    "official_url": "https://github.com/brocketdesign/cat-cursor/releases",
+    "value": "把 Mac / Windows 指针变成追着光标跑的动画猫、狐狸或兔子，可自定义角色、颜色、配件，甚至用自家宠物照片。价值在情绪与传播。",
+    "uses": "个性化桌面、录屏演示记忆点、内容展示、研究小而美产品的动效与传播设计。",
+    "danny": "装在 Mac 上做演示记忆点，并研究它的跟随反应、角色系统与强传播产品设计。",
+    "caution": "macOS 14+ / Windows 10–11；未签名需手动放行；仓库未声明许可证，复用代码前需确认。"
+  },
+  {
+    "repo": "anomalyco/bleed",
+    "url": "https://github.com/anomalyco/bleed",
+    "stars": 1851,
+    "created": "2026-12-29",
+    "language": "WebGPU",
+    "tag": "设计工具",
+    "title": "人与 Agent 共用的浏览器画布",
+    "why": "布局、修图、实时 Shader 与代码在同一画布，免费且无需账号，最值得你亲自试。",
+    "official": "https://bleed.build",
+    "official_label": "官方网站 / 在线编辑器",
+    "official_url": "https://bleed.build/app",
+    "value": "免费、无需账号、本地优先的浏览器设计工具：布局、修图、实时 Shader 与代码导出共用同一画布，人和 Agent 可通过 MCP 编辑同一文件且可撤销。",
+    "uses": "界面设计、修图、原型、.fig/.psd 导入、导出 React / Tailwind / SwiftUI / Design Tokens。",
+    "danny": "最值得亲自试：做 Figma 之外第二画布，把 Agent 接入 MCP 直接改设计稿并自检。",
+    "caution": "桌面版 alpha；托管 MCP 会在服务器内存处理请求，敏感文件用本地模式；导入保真度需实测。"
+  },
+  {
+    "repo": "AliSharjeell/BUADive",
+    "url": "https://github.com/AliSharjeell/BUADive",
+    "stars": 1604,
+    "created": "2026-12-25",
+    "language": "Rust",
+    "tag": "Computer Use",
+    "title": "边说边改的极速电脑 Agent",
+    "why": "Rust 构建的 Computer Use Agent，执行中可以语音补充或改变主意。",
+    "official": "",
+    "official_label": "无独立官网 · 官方下载",
+    "official_url": "https://github.com/AliSharjeell/BUADive/releases",
+    "value": "Rust 构建的跨平台 Computer Use Agent：语音边说边执行，执行中可改口、插队或取消，本地语音识别含中文，危险操作前默认确认。",
+    "uses": "语音操控浏览器、文件与桌面应用；把重复桌面操作自动化。",
+    "danny": "评估它与 Muse 工作流的互补，并借鉴语音控制流、中途纠偏与可见性设计。",
+    "caution": "需辅助功能、屏幕录制、麦克风等高权限；截图与转写会发给所选模型；安装包未签名。"
+  },
+  {
+    "repo": "farrashaykar/not-just-x",
+    "url": "https://github.com/farrashaykar/not-just-x",
+    "stars": 1202,
+    "created": "2026-12-28",
+    "language": "JavaScript",
+    "tag": "Agent Skill",
+    "title": "去掉 AI 味的写作技能",
+    "why": "检测机器写作习惯、保留事实与语气，并已支持中文测试版。",
+    "official": "https://farrashaykar.github.io/not-just-x/",
+    "official_label": "官方体验页",
+    "official_url": "https://farrashaykar.github.io/not-just-x/",
+    "value": "检测机器写作习惯并逐句说明、打分，改写时保留事实、数字与个人语气；提供 Agent Skill、Claude Code 插件、CLI、MCP 与 GitHub Action。",
+    "uses": "网站文案、产品页、UI 微文案、文档与代码注释的发布前润色和事实守恒检查。",
+    "danny": "接入自己的 Agent 工作流作为内容质量层，并用规则库反哺提示词与文案规范。",
+    "caution": "中文仍是 beta；评分是规则命中而非客观质量，改写后仍需人工核对。"
+  },
+  {
+    "repo": "every-app/openhawk",
+    "url": "https://github.com/every-app/openhawk",
+    "stars": 704,
+    "created": "2026-12-28",
+    "language": "TypeScript",
+    "tag": "开源替代",
+    "title": "更便宜易自托管的 PostHog 替代",
+    "why": "产品分析、错误追踪与会话回放一体，适合独立产品的数据基础设施。",
+    "official": "http://everyapp.com/openhawk",
+    "official_label": "官方产品页",
+    "official_url": "http://everyapp.com/openhawk",
+    "value": "自托管 PostHog 替代：页面浏览、点击、事件、会话回放、错误追踪、仪表盘、SQL 与 MCP，数据留在自己的 Cloudflare，兼容 PostHog SDK。",
+    "uses": "独立产品分析、用户流失定位、会话回放、错误追踪，让 Agent 直接查数据。",
+    "danny": "给网站和未来产品加分析与回放，用数据决定改版，并让 bobo 通过 MCP 查询。",
+    "caution": "非常新；无 feature flags、漏斗、留存、热力图等；需 Cloudflare 付费计划与域名；回放需隐私告知。"
+  },
+  {
+    "repo": "lusor-ai/phone-cli",
+    "url": "https://github.com/lusor-ai/phone-cli",
+    "stars": 648,
+    "created": "2026-12-25",
+    "language": "Rust",
+    "tag": "移动 Agent",
+    "title": "用命令行控制真 iPhone 与 Android",
+    "why": "通过 CLI 或 MCP 控制真实手机，是移动端 Agent 自动化的新入口。",
+    "official": "https://lusor.ai",
+    "official_label": "官方网站 / 文档",
+    "official_url": "https://docs.lusor.ai/core/phone-cli",
+    "value": "用 CLI / MCP 控制真实 iPhone、Android 与模拟器：读无障碍树、点击、输入、滑动、截图、录制回放；本地模式无需账号，iOS 27+ 免 Xcode。",
+    "uses": "移动端自动化测试、App 数据采集、Agent 操作真机、关键路径回归。",
+    "danny": "让 bobo 在真机验证移动页面、自动截图做设计走查，前端改版后一键验收。",
+    "caution": "旧 iOS 需 Mac + Xcode；真机账号有误操作与隐私风险，用测试账号；云手机付费。"
+  },
+  {
+    "repo": "fuzionix/muse-os",
+    "url": "https://github.com/fuzionix/muse-os",
+    "stars": 484,
+    "created": "2026-12-27",
+    "language": "Muse Space",
+    "title": "桌面式 Muse 工作空间",
+    "why": "把文件、终端、编辑器、预览和系统状态放进一个桌面式 Muse Space。",
+    "official": "",
+    "official_label": "无独立官网 · 构建指南",
+    "official_url": "https://github.com/fuzionix/muse-os/blob/main/BUILD.md",
+    "value": "桌面式 Muse Space：文件管理、拖拽上传、白名单终端、Monaco 编辑器、文档预览与系统状态，全部仅主人可见。",
+    "uses": "管理 Muse 文件与资源、预览文档、统一查看项目与存储。",
+    "danny": "可让 bobo 按 BUILD.md 分阶段建专属桌面，统一看沟通记忆、项目文件与网站源码。",
+    "caution": "社区项目、非 Meta 官方；不是真操作系统，无 SSH 与任意程序执行；需按文档构建验收。",
+    "tag": "Muse"
+  },
+  {
+    "repo": "sunmodza/picgrep",
+    "url": "https://github.com/sunmodza/picgrep",
+    "stars": 387,
+    "created": "2026-12-29",
+    "language": "Rust",
+    "tag": "视觉检索",
+    "title": "像 grep 一样搜索本地图片",
+    "why": "按物体、布局、OCR 与 CLIP 语义搜索图片，终端和 Agent 都能用。",
+    "official": "https://sunmodza.github.io/picgrep/",
+    "official_label": "官方网站",
+    "official_url": "https://sunmodza.github.io/picgrep/",
+    "value": "本地图片版 ripgrep：按物体数量、空间关系、OCR 正则、CLIP 语义与相似图搜索；100% 本地只读，提供 Agent Skill 与 MCP，先过滤再给视觉模型。",
+    "uses": "筛截图、设计稿、照片与发票；UI 截图 QA、数据集清洗、查重复图。",
+    "danny": "批量筛设计截图和素材库，让 bobo 先本地过滤再看图，降低视觉模型成本。",
+    "caution": "检测会出错、计数需复核；首次下载模型；一键安装脚本执行前应先审查。"
+  }
+];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n.toLocaleString('en-US');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+
+/* theme */
+const savedTheme=localStorage.getItem('danny-theme');if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+function toggleTheme(){const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('danny-theme',n)}
+$('#themeBtn').onclick=toggleTheme;
+
+/* clock (Denver) */
+function tickClock(){const now=new Date();const t=new Intl.DateTimeFormat('zh-CN',{timeZone:'America/Denver',hour:'2-digit',minute:'2-digit',hour12:false}).format(now);const s=new Intl.DateTimeFormat('zh-CN',{timeZone:'America/Denver',second:'2-digit'}).format(now);$('#clock').textContent=t;$('#clockSec').textContent=s+' MST';
+$('#todayLine').textContent=new Intl.DateTimeFormat('zh-CN',{timeZone:'America/Denver',month:'long',day:'numeric',weekday:'long'}).format(now)+' · Denver'}
+tickClock();setInterval(tickClock,1000);
+const principles=['今日原则：先试一个，再收藏十个。行动 > 囤积。','今日原则：25 分钟试用制，跑不起来就放弃。','今日原则：工具的价值在流水线，不在收藏夹。','今日原则：先看官网与许可证，再看 Star。','今日原则：试完写一句结论，检索库越用越聪明。'];
+$('#focusLine').textContent=principles[new Date().getDate()%principles.length];
+
+/* favorites */
+let favs=new Set(JSON.parse(localStorage.getItem('danny-favs')||'[]'));
+function saveFavs(){localStorage.setItem('danny-favs',JSON.stringify([...favs]));$('#favCount').textContent=favs.size}
+function favBtn(repo){return `<button class="fav ${favs.has(repo)?'on':''}" data-fav="${esc(repo)}" title="加入试用清单" aria-label="收藏 ${esc(repo)}">${favs.has(repo)?'★':'☆'}</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;const r=b.dataset.fav;favs.has(r)?favs.delete(r):favs.add(r);saveFavs();renderWeekly();render();toast(favs.has(r)?'已加入试用清单：'+r:'已移出试用清单')});
+saveFavs();
+$('#copyTrial').onclick=async()=>{if(!favs.size){toast('还没有收藏，先点项目卡片右上角的 ☆');return}
+const all=[...weekly.map(p=>({repo:p.repo,url:p.url,title:p.title})),...projects.map(p=>({repo:p.repo,url:p.url,title:p.purpose}))];
+const lines=[...favs].map(r=>{const p=all.find(x=>x.repo===r);return `- [ ] ${r} — ${p?p.title:''} ${p?p.url:''}`});
+try{await navigator.clipboard.writeText('我的试用清单\n'+lines.join('\n'));toast('试用清单已复制，可直接发给 bobo')}catch{toast('复制失败，请检查浏览器权限')}};
+
+/* today try 3 */
+const tryPicks=[{repo:'anomalyco/bleed',mins:25,why:'免费无需账号，人与 Agent 共用画布。本周最值得亲自试。',url:'https://bleed.build/app'},
+{repo:'context-dot-dev/blood-browser',mins:25,why:'单文件无头浏览器 + MCP，给 Agent 一双低成本的眼睛。',url:'https://bloodbrowser.context.dev'},
+{repo:'andrew-babo/gflow4ai',mins:25,why:'让 Agent 批量生成图片与视频，短视频流水线的素材引擎。',url:'https://gflow4ai.andrewbabo.com'}];
+let tryDone=new Set(JSON.parse(localStorage.getItem('danny-try-'+new Date().toDateString())||'[]'));
+function renderTry(){$('#try3').innerHTML=tryPicks.map((p,i)=>`<label class="try ${tryDone.has(i)?'done':''}"><input type="checkbox" data-try="${i}" ${tryDone.has(i)?'checked':''}><span><h4>${esc(p.repo)}</h4><p>${esc(p.why)} <a href="${p.url}" target="_blank" rel="noreferrer" style="color:var(--lime);font-weight:900">打开官网 →</a></p></span><span class="time">${p.mins} MIN</span></label>`).join('')}
+renderTry();
+document.addEventListener('change',e=>{const c=e.target.closest('[data-try]');if(!c)return;const i=+c.dataset.try;c.checked?tryDone.add(i):tryDone.delete(i);localStorage.setItem('danny-try-'+new Date().toDateString(),JSON.stringify([...tryDone]));renderTry();if(tryDone.size===3)toast('今天的 3 个都试完了，漂亮。')});
+
+/* tasks */
+let tasks=JSON.parse(localStorage.getItem('danny-tasks')||'[]');
+function renderTasks(){$('#tasks').innerHTML=tasks.map((t,i)=>`<li class="${t.done?'done':''}"><input type="checkbox" data-task="${i}" ${t.done?'checked':''}><span>${esc(t.text)}</span><button data-del="${i}" aria-label="删除">×</button></li>`).join('')||'<li style="color:var(--muted)">还没有记录，先写下今天最重要的一件事。</li>';localStorage.setItem('danny-tasks',JSON.stringify(tasks))}
+function addTask(){const v=$('#taskInput').value.trim();if(!v)return;tasks.unshift({text:v,done:false});$('#taskInput').value='';renderTasks()}
+$('#addTask').onclick=addTask;$('#taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
+document.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){tasks.splice(+d.dataset.del,1);renderTasks()}});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-task]');if(c){tasks[+c.dataset.task].done=c.checked;renderTasks()}});
+renderTasks();
+
+/* timer */
+let remain=25*60,timerId=null;
+function showTimer(){$('#timerText').textContent=String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0')}
+$$('[data-min]').forEach(b=>b.onclick=()=>{remain=+b.dataset.min*60;clearInterval(timerId);timerId=null;$('#timerToggle').textContent='开始';showTimer()});
+$('#timerToggle').onclick=()=>{if(timerId){clearInterval(timerId);timerId=null;$('#timerToggle').textContent='继续';return}
+$('#timerToggle').textContent='暂停';timerId=setInterval(()=>{remain--;showTimer();if(remain<=0){clearInterval(timerId);timerId=null;$('#timerToggle').textContent='开始';toast('专注完成。给这个项目一句结论吧。')}},1000)};
+$('#timerReset').onclick=()=>{clearInterval(timerId);timerId=null;remain=25*60;$('#timerToggle').textContent='开始';showTimer()};
+showTimer();
+
+/* weekly */
+function renderWeekly(){const f=weekly[0];
+$('#weeklyTop').innerHTML=`<div class="weekly-top"><article class="feature"><div><span class="tag">本周 No.1 · ${esc(f.tag)}</span><h3>${esc(f.title)}</h3><p>${esc(f.value)}</p></div><div><p><strong>${esc(f.repo)}</strong><br>★ ${fmt(f.stars)} · 创建于 ${esc(f.created)} · ${esc(f.language)}</p><p><a href="${esc(f.official_url)}" target="_blank" rel="noreferrer" style="font-weight:900">${esc(f.official_label)} →</a>　<a href="${esc(f.url)}" target="_blank" rel="noreferrer" style="font-weight:900">GitHub →</a></p></div></article>
+<div class="ranklist">${weekly.slice(1,6).map((p,i)=>`<a class="rank" href="#weekly-${i+2}"><div class="ranknum">0${i+2}</div><div><span class="tag">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><p>${esc(p.repo)} · ${esc(p.created)}</p></div><div class="star">★ ${fmt(p.stars)}</div></a>`).join('')}</div></div>`;
+$('#weeklyCards').innerHTML=weekly.map((p,i)=>`<article class="detail" id="weekly-${i+1}">${favBtn(p.repo)}<span class="cat">No.${i+1} · ${esc(p.tag)}</span><h3>${esc(p.title)}</h3><div class="repo">${esc(p.repo)} · ★ ${fmt(p.stars)} · ${esc(p.created)} · ${esc(p.language)}</div>
+<dl><div><dt>核心价值</dt><dd>${esc(p.value)}</dd></div><div><dt>具体用途</dt><dd>${esc(p.uses)}</dd></div><div><dt>Danny 可以怎么用</dt><dd>${esc(p.danny)}</dd></div><div><dt>注意</dt><dd>${esc(p.caution)}</dd></div></dl>
+<div class="links"><a class="official" href="${esc(p.official_url)}" target="_blank" rel="noreferrer">${esc(p.official_label)}</a><a class="gh" href="${esc(p.url)}" target="_blank" rel="noreferrer">GitHub 仓库</a></div></article>`).join('')}
+renderWeekly();
+
+/* library */
+let category='全部';
+const cats=['全部','AI','前端','设计','★ 我的收藏'];
+$('#catChips').innerHTML=cats.map(c=>`<button class="chip ${c===category?'on':''}" data-cat="${c}">${c}</button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;$$('#catChips .chip').forEach(x=>x.classList.toggle('on',x.dataset.cat===category));render()});
+function render(){const q=$('#search').value.trim().toLowerCase();
+let items=projects.filter(p=>{const inCat=category==='全部'||p.category===category||(category==='★ 我的收藏'&&favs.has(p.repo));
+return inCat&&(!q||[p.repo,p.purpose,p.why,p.language,p.description,p.category].join(' ').toLowerCase().includes(q))});
+const s=$('#sort').value;items.sort((a,b)=>s==='stars'?b.stars-a.stars:s==='pushed'?b.pushed.localeCompare(a.pushed):a.repo.localeCompare(b.repo));
+$('#line').textContent=`SHOWING ${items.length} / ${projects.length} PROJECTS`;
+$('#empty').style.display=items.length?'none':'block';
+$('#grid').innerHTML=items.map(p=>`<article class="card">${favBtn(p.repo)}<div class="cardtop"><span class="cat">${esc(p.category)}</span><span class="star">★ ${fmt(p.stars)}</span></div><h3>${esc(p.repo)}</h3><p class="purpose">${esc(p.purpose)}</p><p class="why">${esc(p.why)}</p><div class="meta"><span>${esc(p.language)}</span><span>更新 ${esc(p.pushed)}</span><span>${esc(p.license)}</span><span>${esc(p.status)}</span></div><a href="${esc(p.url)}" target="_blank" rel="noreferrer">在 GitHub 查看 →</a></article>`).join('')}
+$('#search').addEventListener('input',render);$('#sort').addEventListener('change',render);render();
+
+/* command palette */
+const paletteItems=[
+...[['今日驾驶舱','#cockpit','版块'],['本周热门','#weekly','版块'],['工作流流水线','#workflows','版块'],['开源检索库','#library','版块'],['如何榨干 GitHub','#method','版块'],['每日雷达','#daily','版块'],['一键入口','#launch','版块']].map(([t,u,k])=>({title:t,sub:u,url:u,kind:k})),
+...weekly.map(p=>({title:p.title+' · '+p.repo,sub:p.value,url:p.official_url||p.url,kind:'本周热门'})),
+...projects.map(p=>({title:p.repo,sub:p.purpose+' · '+p.why,url:p.url,kind:p.category}))];
+let psel=0;
+function openPalette(){$('#palette').classList.add('open');$('#pinput').value='';renderPalette('');setTimeout(()=>$('#pinput').focus(),30)}
+function closePalette(){$('#palette').classList.remove('open')}
+function renderPalette(q){const items=paletteItems.filter(p=>!q||(p.title+' '+p.sub+' '+p.kind).toLowerCase().includes(q.toLowerCase())).slice(0,12);psel=Math.min(psel,Math.max(0,items.length-1));
+$('#presults').innerHTML=items.map((p,i)=>`<button class="pres ${i===psel?'sel':''}" data-url="${esc(p.url)}"><span><strong>${esc(p.title)}</strong><small>${esc(p.sub.slice(0,90))}</small></span><span class="kind">${esc(p.kind)}</span></button>`).join('')||'<p style="color:var(--muted);padding:18px">没有匹配结果。</p>';
+$$('#presults .pres').forEach(b=>b.onclick=()=>go(b.dataset.url))}
+function go(url){closePalette();if(url.startsWith('#'))document.querySelector(url)?.scrollIntoView({behavior:'smooth'});else window.open(url,'_blank','noreferrer')}
+$('#openPalette').onclick=openPalette;
+$('#pinput').addEventListener('input',e=>{psel=0;renderPalette(e.target.value)});
+$('#palette').addEventListener('click',e=>{if(e.target.id==='palette')closePalette()});
+document.addEventListener('keydown',e=>{
+const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette()}
+else if(e.key==='Escape')closePalette();
+else if(!typing&&e.key==='/'){e.preventDefault();$('#library').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#search').focus(),450)}
+else if(!typing&&e.key.toLowerCase()==='t')toggleTheme();
+else if($('#palette').classList.contains('open')&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();psel+=e.key==='ArrowDown'?1:-1;psel=Math.max(0,psel);renderPalette($('#pinput').value)}
+else if($('#palette').classList.contains('open')&&e.key==='Enter'){const b=$$('#presults .pres')[psel];if(b)go(b.dataset.url)}});
+
+/* reveal + progress */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});$$('.reveal').forEach(el=>io.observe(el))}else{$$('.reveal').forEach(el=>el.classList.add('in'))}
+addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+</script>
+</body>
+</html>
