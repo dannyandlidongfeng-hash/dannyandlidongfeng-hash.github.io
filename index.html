@@ -7,7 +7,7 @@
 <meta name="description" content="Danny 的综合性效率操作系统：每日 GitHub 雷达、本周热门开源、短视频与企业智能化、个人生产力工作流，以及可检索的开源项目库。">
 <meta property="og:title" content="DANNY® — 把好工具，变成自己的系统">
 <meta property="og:description" content="AI × 产品设计 × 前端。每日雷达、本周热门、开源检索库与效率工作流，一站完成。">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=2400&q=80&auto=format&fit=crop"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,"Noto Sans SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -130,11 +130,25 @@ input[type=range]{width:100%;accent-color:var(--lime)}
 .sources{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
 @media(max-width:860px){.taste-grid{grid-template-columns:1fr}.sources{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.ab,.sources{grid-template-columns:1fr}.slider{grid-template-columns:70px 1fr 30px}}
+
+/* international editorial photography layer */
+.bgphoto{position:fixed;inset:-4%;z-index:-3;background:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=2400&q=80&auto=format&fit=crop') center 32%/cover no-repeat;animation:slowzoom 46s ease-in-out infinite alternate;will-change:transform}
+@keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.bgveil{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(8,9,12,.58) 0%,rgba(8,9,12,.82) 46%,rgba(8,9,12,.94) 78%,#08090c 100%),radial-gradient(900px 520px at 85% -5%,rgba(155,140,255,.22),transparent 60%),radial-gradient(800px 500px at -10% 22%,rgba(94,234,212,.12),transparent 60%)}
+html[data-theme=light] .bgveil{background:linear-gradient(180deg,rgba(243,239,230,.72) 0%,rgba(243,239,230,.9) 46%,rgba(243,239,230,.97) 78%,#f3efe6 100%)}
+.hero h1,.hero .lede{text-shadow:0 2px 34px rgba(0,0,0,.35)}
+html[data-theme=light] .hero h1,html[data-theme=light] .hero .lede{text-shadow:none}
+#taste{position:relative}
+#taste:before{content:"";position:absolute;inset:36px -34px 0;border-radius:44px;background:linear-gradient(180deg,rgba(8,9,12,.9),rgba(8,9,12,.94)),url('https://images.unsplash.com/photo-1493397212122-2b85dda8106b?w=2000&q=80&auto=format&fit=crop') center/cover no-repeat;z-index:-1;border:1px solid var(--line)}
+html[data-theme=light] #taste:before{background:linear-gradient(180deg,rgba(243,239,230,.9),rgba(243,239,230,.95)),url('https://images.unsplash.com/photo-1493397212122-2b85dda8106b?w=2000&q=80&auto=format&fit=crop') center/cover no-repeat}
+.daily{background:linear-gradient(140deg,rgba(12,10,26,.88),rgba(23,19,10,.82) 55%,rgba(42,28,7,.86)),url('https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=2000&q=80&auto=format&fit=crop') center 38%/cover no-repeat!important}
+.credit{font-size:12px;color:var(--muted)}
+@media(max-width:700px){#taste:before{inset:24px -10px 0;border-radius:30px}.bgphoto{background-position:center 22%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="aurora"></div><div class="gridbg"></div><div class="progress" id="progress"></div>
+<div class="bgphoto" aria-hidden="true"></div><div class="bgveil" aria-hidden="true"></div><div class="aurora"></div><div class="gridbg"></div><div class="progress" id="progress"></div>
 <nav>
   <a class="logo" href="#top">DANNY<sup>®</sup></a>
   <div class="navlinks">
@@ -358,7 +372,7 @@ input[type=range]{width:100%;accent-color:var(--lime)}
     <div class="big">DANNY<em>.</em></div>
     <div class="footrow">
       <span>AI × 产品设计 × 前端 — 把好工具，变成自己的系统。</span>
-      <span>由 bobo 维护 · 数据更新 2027-01-01 · GitHub Pages</span>
+      <span>由 bobo 维护 · 数据更新 2027-01-01 · GitHub Pages</span><span class="credit">Photography via Unsplash</span>
       <a href="#top" style="font-weight:900;text-decoration:none">回到顶部 ↑</a>
     </div>
   </footer>
